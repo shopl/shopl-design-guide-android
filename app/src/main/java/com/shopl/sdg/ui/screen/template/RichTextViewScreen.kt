@@ -65,7 +65,7 @@ internal fun RichTextViewScreen(
 
     SDGSampleBaseScaffold(
         name = TemplateScene.RichTextView.displayLabel,
-        description = "Rich Text Input 안에 배치하여 사용하는, 서식이 적용된 텍스트를 보여주는 텍스트 영역 형태의 컴포넌트",
+        description = "보기 모드 화면에 배치하여 사용하는, 서식이 적용된 텍스트를 보여주는 텍스트 영역 형태의 컴포넌트",
         onClickBack = onClickBack,
         onClickMenu = onClickMenu,
         bodyContent = {
