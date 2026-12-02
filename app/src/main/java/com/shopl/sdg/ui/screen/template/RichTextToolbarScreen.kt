@@ -1,5 +1,6 @@
 package com.shopl.sdg.ui.screen.template
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +45,7 @@ import com.shopl.sdg.template.rich_text.toolbar.SDGRichTextToolbarBackgroundColo
 import com.shopl.sdg.template.rich_text.toolbar.SDGRichTextToolbarButtonState
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.base.SDGSampleBaseTab
+import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentMap
@@ -98,7 +100,7 @@ internal fun RichTextToolbarScreen(onClickBack: () -> Unit, onClickMenu: () -> U
     LaunchedEffect(imeVisible) {
         if (!imeVisible) linkOpen = false
     }
-    Column(modifier = Modifier.fillMaxSize().imePadding()) {
+    Column(modifier = Modifier.fillMaxSize().imePadding().background(SDGColor.Neutral0)) {
         Box(modifier = Modifier.weight(1f)) {
             SDGSampleBaseScaffold(
                 name = TemplateScene.RichTextToolbar.displayLabel,
