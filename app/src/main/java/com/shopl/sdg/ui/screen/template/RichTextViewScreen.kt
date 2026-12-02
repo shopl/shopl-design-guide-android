@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,7 +24,7 @@ import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 
-private const val SCROLL_SAMPLE_PARAGRAPHS = 20
+private const val LONG_TEXT_PARAGRAPHS = 20
 
 private const val FORMATTED_HTML = """
 <h1>제목 1</h1>
@@ -40,14 +38,12 @@ private const val FORMATTED_HTML = """
 private enum class RichTextViewExample(
     val title: String,
     val html: String,
-    val bodyHeightModifier: Modifier = Modifier.heightIn(max = 200.dp),
 ) {
     Plain("Text", "<p>한 줄 본문입니다.</p>"),
     Formatted("Formatted", FORMATTED_HTML),
-    Scroll(
-        "Scroll",
-        FORMATTED_HTML + (1..SCROLL_SAMPLE_PARAGRAPHS).joinToString("") { "<p>스크롤 예시 $it</p>" },
-        Modifier.height(200.dp),
+    LongText(
+        "Long Text",
+        FORMATTED_HTML + (1..LONG_TEXT_PARAGRAPHS).joinToString("") { "<p>긴 본문 예시 $it</p>" },
     ),
 }
 
@@ -55,7 +51,7 @@ private val sampleTabs = RichTextViewExample.entries.map { example ->
     SDGSampleBaseTabItem(title = example.title, item = example)
 }.toPersistentList()
 
-/** Rich Text View의 일반 본문과 서식, 본문 내부 스크롤을 확인합니다. */
+/** 일반 본문, 서식 있는 본문, 긴 본문이 내용에 맞춰 늘어나는 모습을 보여줍니다. */
 @Composable
 internal fun RichTextViewScreen(
     onClickBack: () -> Unit,
@@ -84,9 +80,7 @@ internal fun RichTextViewScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .border(1.dp, SDGColor.Neutral200)
-                        .padding(SDGSpacing.Spacing12)
-                        .then(example.bodyHeightModifier),
-                    propagateMinConstraints = true,
+                        .padding(SDGSpacing.Spacing12),
                 ) {
                     SDGRichTextView(text = example.html)
                 }
@@ -95,8 +89,7 @@ internal fun RichTextViewScreen(
         usageGuideLinesContent = {
             SDGSampleBaseGuideLinesContent(
                 guideLineDescriptions = persistentListOf(
-                    "Text와 Formatted 탭은 본문 길이에 맞춰 최대 200dp까지 표시합니다.",
-                    "Scroll 탭은 Rich Text Input처럼 처음부터 본문 높이를 200dp로 고정합니다.",
+                    "높이 가이드: 높이는 내용에 따라 늘어나며(Hug), 입력된 내용 전체를 보여줍니다.",
                 ),
             )
         },
