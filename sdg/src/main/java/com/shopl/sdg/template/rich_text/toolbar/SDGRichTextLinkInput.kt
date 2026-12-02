@@ -77,7 +77,7 @@ fun SDGRichTextLinkInput(
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(SDGSpacing.Spacing4)) {
                     LinkActionButton(
-                        icon = R.drawable.ic_common_check_s,
+                        icon = R.drawable.ic_common_check,
                         description = stringResource(R.string.dialog_common_btn_ok),
                         background = if (canConfirm) SDGColor.Primary300 else SDGColor.Neutral50,
                         tint = if (canConfirm) SDGColor.Neutral0 else SDGColor.Neutral350,
