@@ -183,7 +183,7 @@ private fun Card(
                     label = scene.displayLabel,
                     style = SDGBoxBadgeStyle.Solid,
                     fontWeight = SDGBoxBadgeFontWeight.Normal,
-                    labelColor = if (scene.implemented) SDGColor.Neutral400 else SDGColor.Neutral300,
+                    labelColor = if (scene.implemented) SDGColor.Neutral500 else SDGColor.Neutral300,
                     backgroundColor = SDGColor.Neutral50,
                     onClick = if (scene.implemented) {
                         { onClickSceneButton(scene) }
