@@ -2,11 +2,11 @@
   "feedVersion": 1,
   "catalogSchemaVersion": 1,
   "minimumReaderVersion": 1,
-  "version": "1.27.2",
-  "sourceSha": "3b5d6d65d890ead60c13fce9fe854d9e8428b12e",
-  "catalogId": "sdg-android:1.27.2:f97a1fb456fecdfa",
-  "sha256": "7fa136f510df62476d0faa82c5054040fd4df8986dfff64804207d862bc61e9b",
-  "bytes": 2451417,
-  "file": "catalogs/7fa136f510df62476d0faa82c5054040fd4df8986dfff64804207d862bc61e9b.json",
-  "publishedAt": "2026-12-04T07:17:30.012Z"
+  "version": "1.27.3",
+  "sourceSha": "b74e6d6c0d90c0d4c26c5ac60f55f528b40105dd",
+  "catalogId": "sdg-android:1.27.3:699e96b302a706c2",
+  "sha256": "9994063a5165991f8a05ec8559fc73ec40b1b89a7703da81e3d66ee03a1b0f77",
+  "bytes": 2452275,
+  "file": "catalogs/9994063a5165991f8a05ec8559fc73ec40b1b89a7703da81e3d66ee03a1b0f77.json",
+  "publishedAt": "2026-12-07T05:13:02.003Z"
 }
