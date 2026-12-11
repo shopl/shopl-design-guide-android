@@ -1,7 +1,6 @@
 package com.shopl.sdg.template.rich_text.view
 
 import android.view.ViewGroup
-import androidx.annotation.RestrictTo
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
@@ -37,10 +36,12 @@ import com.shopl.sdg_common.ui.components.SDGText
  * @version 2.4.61
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=30814-2612&m=dev">Figma</a>
  */
-@RestrictTo(RestrictTo.Scope.LIBRARY_GROUP)
 @Composable
 fun SDGRichTextView(text: String) {
-    val viewport = Modifier.fillMaxWidth().heightIn(min = SDGTypography.Body1R.style.lineHeight.value.dp)
+    val viewport =
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = SDGTypography.Body1R.style.lineHeight.value.dp)
     if (LocalInspectionMode.current) {
         SDGRichTextViewInspectionContent(text, viewport)
         return
