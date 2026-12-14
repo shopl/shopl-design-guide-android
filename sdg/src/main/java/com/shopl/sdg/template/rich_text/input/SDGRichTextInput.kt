@@ -43,9 +43,10 @@ import com.shopl.sdg_resource.R
 /**
  * Rich Text 입력 화면에 배치하여 사용하는, 서식을 적용해 텍스트를 입력하는 입력창 형태의 컴포넌트
  *
- * 본문을 편집하면 키보드 위에 서식 툴바가 표시됩니다. 링크 입력을 확인하거나 취소하면 본문의 선택 영역으로 돌아갑니다.
+ * 본문을 편집하면 키보드 위에 서식 툴바가 표시됩니다. 링크 왼쪽 버튼은 현재 문단 또는 선택 범위의 인용구를 전환합니다.
+ * 링크 입력을 확인하거나 취소하면 본문의 선택 영역으로 돌아갑니다.
  *
- * 글자 수는 에디터의 첫 계산이 끝나면 표시합니다.
+ * 글자 수는 서식 태그와 문단 구분을 제외한 본문의 UTF-16 길이입니다. 줄바꿈(br), 이미지, 구분선은 각각 1자로 셉니다.
  *
  * @param state HTML 본문과 글자 수를 보관하는 상태.
  * @param maxCount 화면에서 허용하는 글자 수. 초과하면 오류를 표시하며 계속 입력할 수 있습니다.
@@ -67,8 +68,11 @@ fun SDGRichTextInput(
 ) {
     val preview = LocalInspectionMode.current
     val previewText = if (preview) remember(state.html) { AnnotatedString.fromHtml(state.html) } else null
-    val count = previewText?.let { it.text.trimEnd('\n').let { text -> text.codePointCount(0, text.length) } }
-        ?: state.characterCount
+    val count = if (preview) remember(state.html) {
+        // HTML 변환 시 문단에 자동 삽입되는 줄바꿈과 실제 줄바꿈을 구분합니다.
+        val html = state.html.replace(Regex("""(?i)<(?:br|img|hr)\b[^>]*>"""), "&#xfffc;")
+        AnnotatedString.fromHtml(html).text.count { it != '\n' }
+    } else state.characterCount
     val error = enabled && (isError || (count != null && count > maxCount))
     val countColor = when {
         !enabled -> SDGColor.Neutral300

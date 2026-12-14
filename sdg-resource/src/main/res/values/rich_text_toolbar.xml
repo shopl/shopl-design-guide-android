@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Align center</string>
     <string name="rich_text_rightalign">Align right</string>
     <string name="rich_text_justify">Justify</string>
-    <string name="rich_text_indent">Indent</string>
+    <string name="rich_text_blockquote">Block quote</string>
     <string name="rich_text_link">Link</string>
 </resources>

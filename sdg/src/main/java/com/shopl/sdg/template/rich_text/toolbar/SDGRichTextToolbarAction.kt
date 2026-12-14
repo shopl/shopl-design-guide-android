@@ -27,8 +27,11 @@ enum class SDGRichTextToolbarAction(
     AlignCenter(ToolbarGroup.Alignment, R.drawable.ic_text_centeralign, R.string.rich_text_centeralign),
     AlignRight(ToolbarGroup.Alignment, R.drawable.ic_text_rightalign, R.string.rich_text_rightalign),
     Justify(ToolbarGroup.Alignment, R.drawable.ic_text_justify, R.string.rich_text_justify),
-    Indent(ToolbarGroup.Other, R.drawable.ic_text_indent, R.string.rich_text_indent),
+    /** 인용구를 적용하거나 해제한다. 기존 호출부와의 호환을 위해 공개 이름은 유지한다. */
+    Indent(ToolbarGroup.Other, R.drawable.ic_text_indent, R.string.rich_text_blockquote),
     Link(ToolbarGroup.Other, R.drawable.ic_text_link, R.string.rich_text_link);
+
+    internal val editorAction: String get() = if (this == Indent) "Blockquote" else name
 
     companion object {
         /** 처음에는 실행 취소·다시 실행할 이력이 없습니다. */

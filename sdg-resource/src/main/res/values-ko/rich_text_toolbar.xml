@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">가운데 정렬</string>
     <string name="rich_text_rightalign">오른쪽 정렬</string>
     <string name="rich_text_justify">양쪽 정렬</string>
-    <string name="rich_text_indent">들여쓰기</string>
+    <string name="rich_text_blockquote">인용구</string>
     <string name="rich_text_link">링크</string>
 </resources>

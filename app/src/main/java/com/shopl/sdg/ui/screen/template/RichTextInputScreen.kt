@@ -23,9 +23,9 @@ import kotlinx.collections.immutable.toPersistentList
 
 private enum class RichTextInputExample(val html: String = "", val maxCount: Int = 500) {
     Default,
-    Completed("<h1>제목 1</h1><p>본문에 <strong>서식</strong>을 적용합니다.</p>"),
+    Completed("<h1>제목 1</h1><blockquote><p>본문에 <strong>서식</strong>을 적용합니다.</p></blockquote>"),
     Disabled("<p>텍스트 입력</p>"),
-    Error("<p>제한 글자 수를 초과한 본문입니다.</p>", maxCount = 10),
+    Error("<p>이모지</p><p>😀</p>", maxCount = 4),
 }
 
 private val examples = RichTextInputExample.entries.map { SDGSampleBaseTabItem(it.name, it) }.toPersistentList()
@@ -58,6 +58,8 @@ internal fun RichTextInputScreen(onClickBack: () -> Unit, onClickMenu: () -> Uni
         usageGuideLinesContent = {
             SDGSampleBaseGuideLinesContent(persistentListOf(
                 "본문을 누르면 키보드 위에 툴바가 나타납니다. 글자를 선택하고 서식이나 링크를 적용할 수 있습니다.",
+                "링크 왼쪽 버튼으로 현재 문단이나 선택한 범위에 인용구를 적용하거나 해제합니다.",
+                "글자 수는 UTF-16 기준이며, 문단 구분은 세지 않습니다. Error 탭의 이모지는 2자로 계산합니다.",
                 "글자 수가 제한을 넘으면 오류로 표시합니다. Error 탭에서 본문을 줄이면 기본 색상으로 돌아옵니다.",
             ))
         },

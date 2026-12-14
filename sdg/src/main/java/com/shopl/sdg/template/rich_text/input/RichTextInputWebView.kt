@@ -58,7 +58,7 @@ internal class RichTextInputWebView(context: Context) : RichTextWebView(context)
                         action == SDGRichTextToolbarAction.Undo && !message.getBoolean("canUndo") ||
                             action == SDGRichTextToolbarAction.Redo && !message.getBoolean("canRedo") ->
                             SDGRichTextToolbarButtonState.Disabled
-                        action.name in names -> SDGRichTextToolbarButtonState.Selected
+                        action.editorAction in names -> SDGRichTextToolbarButtonState.Selected
                         else -> SDGRichTextToolbarButtonState.Default
                     }
                 }.toPersistentMap()

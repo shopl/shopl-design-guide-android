@@ -3,6 +3,7 @@ package com.shopl.sdg.template.rich_text.style
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.shopl.sdg_common.foundation.SDGColor
+import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import com.shopl.sdg_common.foundation.typography.SDGTypography
 
 internal const val RICH_TEXT_INPUT_HEIGHT = 200
@@ -47,6 +48,16 @@ internal fun richTextDocument(): String =
         .tiptap a { color: var(--link); text-decoration: underline; }
         .tiptap a, .tiptap u, .tiptap s { text-decoration-skip-ink: none; }
         .tiptap ol, .tiptap ul { padding-inline-start: 24px; }
+        .tiptap ul[data-type="taskList"] { list-style: none; padding: 0; }
+        .tiptap li[data-type="taskItem"] { display: flex; gap: 4px; }
+        .tiptap img { max-width: 100%; }
+        .tiptap blockquote {
+          margin: 0;
+          border-inline-start: 3px solid ${SDGColor.Neutral250.cssColor()};
+          padding-inline-start: ${SDGSpacing.Spacing8.value}px;
+          color: ${SDGColor.Neutral500.cssColor()};
+        }
+        body[data-input][data-disabled] .tiptap blockquote { color: inherit; }
         body[data-input] .tiptap { min-height: ${RICH_TEXT_INPUT_HEIGHT}px; }
         body[data-input][data-disabled] {
           --ink: ${SDGColor.Neutral300.cssColor()};

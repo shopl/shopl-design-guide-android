@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">置中對齊</string>
     <string name="rich_text_rightalign">靠右對齊</string>
     <string name="rich_text_justify">左右對齊</string>
-    <string name="rich_text_indent">增加縮排</string>
+    <string name="rich_text_blockquote">引用區塊</string>
     <string name="rich_text_link">連結</string>
 </resources>
