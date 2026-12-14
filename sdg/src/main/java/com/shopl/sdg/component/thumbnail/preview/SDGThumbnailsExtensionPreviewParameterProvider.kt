@@ -12,7 +12,7 @@ internal class SDGThumbnailsExtensionPreviewParameterProvider :
     override val values: Sequence<SDGThumbnailsPreviewParams> = sequenceOf(
         사진_싱글(),
         사진_멀티(),
-    )
+    ) + SDGThumbnailsPreviewParameterProvider().optionPreviews
 
     private fun 사진_싱글() = SDGThumbnailsPreviewParams(
         type = SDGThumbnailsType.Photo(
