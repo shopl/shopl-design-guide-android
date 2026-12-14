@@ -4,7 +4,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailUiModel
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 
 internal class SDGThumbnailsExtensionPreviewParameterProvider :
@@ -29,7 +28,6 @@ internal class SDGThumbnailsExtensionPreviewParameterProvider :
             ),
         ),
         line = SDGThumbnailsLine.SingleLine,
-        showCount = SDGThumbnailsShowCount.True(),
     )
 
     private fun 사진_멀티() = SDGThumbnailsPreviewParams(

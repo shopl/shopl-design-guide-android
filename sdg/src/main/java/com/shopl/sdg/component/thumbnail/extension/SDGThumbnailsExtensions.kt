@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import com.shopl.sdg.component.thumbnail.SDGThumbnailRow
 import com.shopl.sdg.component.thumbnail.THUMBNAILS_PER_ROW
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowOptionIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 import com.shopl.sdg.component.thumbnail.preview.SDGThumbnailsExtensionPreviewParameterProvider
@@ -45,7 +44,7 @@ private object SDGThumbnailRowContentType
  *
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=6870-15446&m=dev">Figma</a>
  */
-@Deprecated("showOptionIcon과 showCount를 지정하는 SDGThumbnails를 사용하세요.")
+@Deprecated("showOptionIcon을 지정하는 SDGThumbnails를 사용하세요.")
 fun LazyListScope.SDGThumbnails(
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
@@ -56,7 +55,6 @@ fun LazyListScope.SDGThumbnails(
         type = type,
         line = line,
         showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
-        showCount = SDGThumbnailsShowCount.True(),
         failureImageBackgroundColor = failureImageBackgroundColor,
         marginValues = marginValues,
     )
@@ -68,12 +66,13 @@ fun LazyListScope.SDGThumbnails(
  * [com.shopl.sdg.component.thumbnail.SDGThumbnails]와 동일한 UI 및 동작을 제공하면서,
  * 각 썸네일 행을 상위 Lazy layout의 item으로 구성합니다.
  *
+ * 한 줄로 표시할 때는 다섯 개부터 네 번째 썸네일에 +N을 표시합니다.
+ *
  * @version 2.3.61
  *
  * @param type 썸네일 유형과 썸네일 목록 및 클릭 이벤트
  * @param line 썸네일 표시 방식과 클리어 아이콘 설정
  * @param showOptionIcon 전체 목록의 인덱스별로 왼쪽 상단 옵션 버튼의 표시 여부와 동작을 지정한다.
- * @param showCount 한 줄에 썸네일이 5개 이상이면 네 번째 썸네일에 표시할 +N 설정
  * @param failureImageBackgroundColor 이미지 로드 실패 시 표시할 배경색
  * @param marginValues 컴포넌트 외부 여백
  *
@@ -83,7 +82,6 @@ fun LazyListScope.SDGThumbnails(
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
     showOptionIcon: (index: Int) -> SDGThumbnailsShowOptionIcon,
-    showCount: SDGThumbnailsShowCount,
     failureImageBackgroundColor: Color = SDGColor.Neutral0,
     marginValues: PaddingValues = PaddingValues(),
 ) {
@@ -144,7 +142,6 @@ fun LazyListScope.SDGThumbnails(
             type = type,
             line = line,
             showOptionIcon = showOptionIcon,
-            showCount = showCount,
             rowStartIndex = rowStartIndex,
             failureImageBackgroundColor = failureImageBackgroundColor,
         )
@@ -165,7 +162,6 @@ private fun PreviewLazyListScopeSDGThumbnails(
             type = params.type,
             line = params.line,
             showOptionIcon = params.showOptionIcon,
-            showCount = params.showCount,
             failureImageBackgroundColor = SDGColor.Neutral0,
             marginValues = PaddingValues(),
         )

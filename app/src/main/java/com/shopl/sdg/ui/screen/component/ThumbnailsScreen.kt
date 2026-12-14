@@ -20,7 +20,6 @@ import com.shopl.sdg.component.thumbnail.model.SDGThumbnailOption
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailUiModel
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowOptionIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 import com.shopl.sdg.scene.ComponentScene
@@ -93,7 +92,6 @@ internal fun ThumbnailsScreen(
                         }
                         SDGThumbnailsShowOptionIcon.True(optionIcon)
                     },
-                    showCount = SDGThumbnailsShowCount.False,
                 )
 
                 ThumbnailsLabel("사진 · 한 줄")
@@ -101,7 +99,6 @@ internal fun ThumbnailsScreen(
                     type = SDGThumbnailsType.Photo(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
                     showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
-                    showCount = SDGThumbnailsShowCount.True(),
                 )
 
                 ThumbnailsLabel("동영상 · 한 줄")
@@ -109,7 +106,6 @@ internal fun ThumbnailsScreen(
                     type = SDGThumbnailsType.Video(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
                     showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
-                    showCount = SDGThumbnailsShowCount.True(),
                 )
             }
         },
