@@ -8,6 +8,6 @@ import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 internal data class SDGThumbnailsPreviewParams(
     val type: SDGThumbnailsType,
     val line: SDGThumbnailsLine,
-    val showOptionIcon: SDGThumbnailsShowOptionIcon = SDGThumbnailsShowOptionIcon.False,
+    val showOptionIcon: (index: Int) -> SDGThumbnailsShowOptionIcon = { SDGThumbnailsShowOptionIcon.False },
     val showCount: SDGThumbnailsShowCount = SDGThumbnailsShowCount.False,
 )

@@ -84,13 +84,14 @@ internal fun ThumbnailsScreen(
                             onClick = { index -> photos = photos.removeAt(index) },
                         ),
                     ),
-                    showOptionIcon = SDGThumbnailsShowOptionIcon.True { index ->
+                    showOptionIcon = { index ->
                         val photoId = photos[index].id
-                        if (photoId == representativeId) {
+                        val optionIcon = if (photoId == representativeId) {
                             SDGThumbnailOption.Check(onClick = {})
                         } else {
                             SDGThumbnailOption.More(onClick = { representativeId = photoId })
                         }
+                        SDGThumbnailsShowOptionIcon.True(optionIcon)
                     },
                     showCount = SDGThumbnailsShowCount.False,
                 )
@@ -99,7 +100,7 @@ internal fun ThumbnailsScreen(
                 SDGThumbnails(
                     type = SDGThumbnailsType.Photo(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
-                    showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+                    showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
                     showCount = SDGThumbnailsShowCount.True(),
                 )
 
@@ -107,7 +108,7 @@ internal fun ThumbnailsScreen(
                 SDGThumbnails(
                     type = SDGThumbnailsType.Video(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
-                    showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+                    showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
                     showCount = SDGThumbnailsShowCount.True(),
                 )
             }

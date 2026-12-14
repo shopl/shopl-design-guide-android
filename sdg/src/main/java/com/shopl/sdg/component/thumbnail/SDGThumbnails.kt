@@ -76,7 +76,7 @@ fun SDGThumbnails(
     SDGThumbnails(
         type = type,
         line = line,
-        showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+        showOptionIcon = { SDGThumbnailsShowOptionIcon.False },
         showCount = SDGThumbnailsShowCount.True(),
         failureImageBackgroundColor = failureImageBackgroundColor,
         marginValues = marginValues,
@@ -92,7 +92,7 @@ fun SDGThumbnails(
  *
  * @param type 썸네일 유형과 썸네일 목록 및 클릭 이벤트
  * @param line 썸네일 표시 방식과 클리어 아이콘 설정
- * @param showOptionIcon 썸네일별 왼쪽 상단 옵션 버튼 표시 여부와 동작
+ * @param showOptionIcon 전체 목록의 인덱스별로 왼쪽 상단 옵션 버튼의 표시 여부와 동작을 지정한다.
  * @param showCount 한 줄에 썸네일이 5개 이상이면 네 번째 썸네일에 표시할 +N 설정
  * @param failureImageBackgroundColor 이미지 로드 실패 시 표시할 배경색
  * @param marginValues 컴포넌트 외부 여백
@@ -103,7 +103,7 @@ fun SDGThumbnails(
 fun SDGThumbnails(
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
-    showOptionIcon: SDGThumbnailsShowOptionIcon,
+    showOptionIcon: (index: Int) -> SDGThumbnailsShowOptionIcon,
     showCount: SDGThumbnailsShowCount,
     failureImageBackgroundColor: Color = SDGColor.Neutral0,
     marginValues: PaddingValues = PaddingValues(),
@@ -141,7 +141,7 @@ internal fun SDGThumbnailRow(
     thumbnails: List<SDGThumbnailUiModel>,
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
-    showOptionIcon: SDGThumbnailsShowOptionIcon,
+    showOptionIcon: (index: Int) -> SDGThumbnailsShowOptionIcon,
     showCount: SDGThumbnailsShowCount,
     rowStartIndex: Int,
     failureImageBackgroundColor: Color,
@@ -212,10 +212,9 @@ internal fun SDGThumbnailRow(
                     }
                 }
 
-                if (showOptionIcon is SDGThumbnailsShowOptionIcon.True) {
-                    showOptionIcon.optionIcon(thumbnailIndex)?.let { option ->
-                        SDGThumbnailOptionIcon(option = option)
-                    }
+                val option = showOptionIcon(thumbnailIndex)
+                if (option is SDGThumbnailsShowOptionIcon.True) {
+                    SDGThumbnailOptionIcon(option = option.optionIcon)
                 }
 
                 if (showClearIcon is SDGThumbnailsShowClearIcon.True) {

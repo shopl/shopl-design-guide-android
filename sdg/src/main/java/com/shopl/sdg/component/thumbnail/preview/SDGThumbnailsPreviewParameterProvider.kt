@@ -49,11 +49,11 @@ internal class SDGThumbnailsPreviewParameterProvider :
     )
 
     private fun 사진_멀티_체크_더보기_삭제() = 사진_멀티_클리어아이콘_노출().copy(
-        showOptionIcon = SDGThumbnailsShowOptionIcon.True { index ->
-            if (index == 0) {
-                SDGThumbnailOption.Check(onClick = {})
-            } else {
-                SDGThumbnailOption.More(onClick = {})
+        showOptionIcon = { index ->
+            when (index) {
+                0 -> SDGThumbnailsShowOptionIcon.True(SDGThumbnailOption.Check(onClick = {}))
+                1 -> SDGThumbnailsShowOptionIcon.True(SDGThumbnailOption.More(onClick = {}))
+                else -> SDGThumbnailsShowOptionIcon.False
             }
         },
     )
