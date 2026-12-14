@@ -62,13 +62,7 @@ fun SDGCenterPopup(
     }
 
     Dialog(
-        onDismissRequest = {
-            when (buttonOption) {
-                is SDGCenterPopupButtonOption.OneOption -> buttonOption.onClick()
-                is SDGCenterPopupButtonOption.TwoOption -> buttonOption.run { onDismiss?.let { it() } ?: onClickCancel() }
-                is SDGCenterPopupButtonOption.DeleteOption -> buttonOption.run { onDismiss?.let { it() } ?: onClickCancel() }
-            }
-        },
+        onDismissRequest = buttonOption.dismissAction,
         DialogProperties(
             dismissOnBackPress = true,
             dismissOnClickOutside = true,

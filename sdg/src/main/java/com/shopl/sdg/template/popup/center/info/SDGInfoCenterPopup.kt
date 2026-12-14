@@ -18,6 +18,8 @@ import com.shopl.sdg_common.ui.components.SDGText
  *
  * 단순 정보 전달하는 [CenterPopup]
  *
+ * @param onDismiss 바깥 터치나 뒤로가기로 닫기를 요청할 때 호출합니다.
+ * 생략하거나 null이면 [onClickConfirm]을 호출하고, 빈 콜백을 전달하면 팝업을 유지합니다.
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=19226-12432&t=dilCeVYD7pIRNnAx-4">Figma</a>
  */
 @Composable
@@ -29,13 +31,15 @@ fun SDGInfoCenterPopup(
     confirmLabelColor: Color = SDGColor.Neutral700,
     titleAlignment: TextAlign = TextAlign.Left,
     enabled: Boolean = true,
+    onDismiss: (() -> Unit)? = null,
 ) {
     SDGCenterPopup(
         buttonOption = SDGCenterPopupButtonOption.OneOption(
             label = confirmLabel,
             onClick = onClickConfirm,
             labelColor = confirmLabelColor,
-            enabled = enabled
+            enabled = enabled,
+            onDismiss = onDismiss,
         ),
         title = title,
         titleAlignment = titleAlignment,

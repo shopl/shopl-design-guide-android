@@ -16,6 +16,7 @@ import com.shopl.sdg.component.button.ghost.SDGGhostButtonSize
 import com.shopl.sdg.component.text_input.fixed.SDGFixedTextInputState
 import com.shopl.sdg.scene.TemplateScene
 import com.shopl.sdg.template.popup.center.SDGCenterPopupButtonOption
+import com.shopl.sdg.template.popup.center.info.SDGInfoCenterPopup
 import com.shopl.sdg.template.popup.center.input.SDGInputCenterPopup
 import com.shopl.sdg.template.popup.center.input.SDGInputCenterPopupShowInputLabel
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
@@ -28,14 +29,16 @@ import com.shopl.sdg_common.ui.components.SDGText
 
 private const val REJECTION_REASON_MAX_LENGTH = 200
 
+/** 안내 팝업의 확인 전용 동작과 입력 팝업의 확인, 취소, 닫기 결과를 비교합니다. */
 @Composable
 internal fun CenterPopupScreen(
     onClickBack: () -> Unit,
     onClickMenu: () -> Unit,
 ) {
+    var showInfoPopup by remember { mutableStateOf(false) }
     var currentSample by remember { mutableStateOf<InputCenterPopupSample?>(null) }
     var inputContent by remember { mutableStateOf("") }
-    var result by remember { mutableStateOf("팝업을 열어 내용을 입력해 보세요.") }
+    var result by remember { mutableStateOf("팝업을 열어 버튼과 닫기 동작을 확인해 보세요.") }
     val onConfirm = {
         result = "확인: $inputContent"
         currentSample = null
@@ -47,7 +50,7 @@ internal fun CenterPopupScreen(
 
     SDGSampleBaseScaffold(
         name = TemplateScene.Popup.CenterPopup.displayLabel,
-        description = "Input | 입력이 필요한",
+        description = "Info · Input | 안내 및 입력",
         onClickBack = onClickBack,
         onClickMenu = onClickMenu,
         bodyContent = {
@@ -57,6 +60,13 @@ internal fun CenterPopupScreen(
                     .padding(SDGSpacing.Spacing24),
                 verticalArrangement = Arrangement.spacedBy(SDGSpacing.Spacing12),
             ) {
+                SDGGhostButton(
+                    size = SDGGhostButtonSize.Large,
+                    label = "안내 · 확인 버튼으로만 닫기",
+                    labelColor = SDGColor.Neutral700,
+                    isFillMaxWidth = true,
+                    onClick = { showInfoPopup = true },
+                )
                 InputCenterPopupSample.entries.forEach { sample ->
                     SDGGhostButton(
                         size = SDGGhostButtonSize.Large,
@@ -81,6 +91,19 @@ internal fun CenterPopupScreen(
             }
         },
     )
+
+    if (showInfoPopup) {
+        SDGInfoCenterPopup(
+            title = "안내",
+            description = "바깥을 터치하거나 뒤로가기를 눌러도 닫히지 않습니다.",
+            confirmLabel = "확인",
+            onClickConfirm = {
+                result = "확인"
+                showInfoPopup = false
+            },
+            onDismiss = {},
+        )
+    }
 
     currentSample?.let { sample ->
         InputCenterPopupSampleDialog(
@@ -148,6 +171,7 @@ private fun InputCenterPopupSample.buttonOption(
         label = "확인",
         onClick = onConfirm,
         labelColor = SDGColor.Neutral700,
+        onDismiss = onDismiss,
     )
 } else {
     SDGCenterPopupButtonOption.TwoOption(
