@@ -27,6 +27,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import com.shopl.sdg.template.popup.center.SDGCenterPopupButton
 import com.shopl.sdg.template.popup.center.SDGCenterPopupButtonOption
+import com.shopl.sdg.template.popup.center.dismissAction
 import com.shopl.sdg.template.popup.center.preview.SDGCenterPopupParameterProvider
 import com.shopl.sdg.template.popup.center.preview.SDGCenterPopupPreviewData
 import com.shopl.sdg_common.foundation.SDGColor
@@ -71,18 +72,7 @@ fun SDGCenterPopup(
     }
 
     Dialog(
-        onDismissRequest = {
-            when (buttonOption) {
-                is SDGCenterPopupButtonOption.OneOption -> buttonOption.onClick()
-                is SDGCenterPopupButtonOption.TwoOption -> buttonOption.run {
-                    onDismiss?.let { it() } ?: onClickCancel()
-                }
-
-                is SDGCenterPopupButtonOption.DeleteOption -> buttonOption.run {
-                    onDismiss?.let { it() } ?: onClickCancel()
-                }
-            }
-        },
+        onDismissRequest = buttonOption.dismissAction,
         DialogProperties(
             dismissOnBackPress = true,
             dismissOnClickOutside = true,
