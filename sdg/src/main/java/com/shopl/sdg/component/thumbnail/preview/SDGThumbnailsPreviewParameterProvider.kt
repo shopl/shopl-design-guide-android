@@ -4,8 +4,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailOption
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailUiModel
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsOptions
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowOptionIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 
 internal class SDGThumbnailsPreviewParameterProvider :
@@ -40,22 +41,21 @@ internal class SDGThumbnailsPreviewParameterProvider :
             ),
         ),
         line = SDGThumbnailsLine.SingleLine,
+        showCount = SDGThumbnailsShowCount.True(),
     )
 
     private fun 사진_싱글_오버레이_미노출() = 사진_싱글_오버레이_10개_표기().copy(
-        options = SDGThumbnailsOptions(showCount = false),
+        showCount = SDGThumbnailsShowCount.False,
     )
 
     private fun 사진_멀티_체크_더보기_삭제() = 사진_멀티_클리어아이콘_노출().copy(
-        options = SDGThumbnailsOptions(
-            optionIcon = { index ->
-                if (index == 0) {
-                    SDGThumbnailOption.Check
-                } else {
-                    SDGThumbnailOption.More(onClick = {})
-                }
-            },
-        ),
+        showOptionIcon = SDGThumbnailsShowOptionIcon.True { index ->
+            if (index == 0) {
+                SDGThumbnailOption.Check(onClick = {})
+            } else {
+                SDGThumbnailOption.More(onClick = {})
+            }
+        },
     )
 
     private fun 사진_멀티_클리어아이콘_미노출() = SDGThumbnailsPreviewParams(
@@ -108,6 +108,7 @@ internal class SDGThumbnailsPreviewParameterProvider :
             ),
         ),
         line = SDGThumbnailsLine.SingleLine,
+        showCount = SDGThumbnailsShowCount.True(),
     )
 
     private fun 영상_싱글_오버레이_999개_표기() = SDGThumbnailsPreviewParams(
@@ -124,6 +125,7 @@ internal class SDGThumbnailsPreviewParameterProvider :
             ),
         ),
         line = SDGThumbnailsLine.SingleLine,
+        showCount = SDGThumbnailsShowCount.True(),
     )
 
     private fun 영상_멀티_클리어아이콘_미노출() = SDGThumbnailsPreviewParams(

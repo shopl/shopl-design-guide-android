@@ -27,8 +27,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailUiModel
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsOptions
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowOptionIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 import com.shopl.sdg.component.thumbnail.preview.SDGThumbnailsPreviewParameterProvider
 import com.shopl.sdg.component.thumbnail.preview.SDGThumbnailsPreviewParams
@@ -64,6 +65,7 @@ private const val THUMBNAIL_PLAY_BUTTON_ICON_ROTATION_DEGREES = 90f
  *
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=6870-15446&m=dev">Figma</a>
  */
+@Deprecated("showOptionIcon과 showCount를 지정하는 SDGThumbnails를 사용하세요.")
 @Composable
 fun SDGThumbnails(
     type: SDGThumbnailsType,
@@ -74,7 +76,8 @@ fun SDGThumbnails(
     SDGThumbnails(
         type = type,
         line = line,
-        options = SDGThumbnailsOptions(showCount = true),
+        showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+        showCount = SDGThumbnailsShowCount.True(),
         failureImageBackgroundColor = failureImageBackgroundColor,
         marginValues = marginValues,
     )
@@ -89,7 +92,8 @@ fun SDGThumbnails(
  *
  * @param type 썸네일 유형과 썸네일 목록 및 클릭 이벤트
  * @param line 썸네일 표시 방식과 클리어 아이콘 설정
- * @param options 썸네일별 옵션 아이콘과 한 줄 표시 시 +N 설정
+ * @param showOptionIcon 썸네일별 왼쪽 상단 옵션 버튼 표시 여부와 동작
+ * @param showCount 한 줄에 썸네일이 5개 이상이면 네 번째 썸네일에 표시할 +N 설정
  * @param failureImageBackgroundColor 이미지 로드 실패 시 표시할 배경색
  * @param marginValues 컴포넌트 외부 여백
  *
@@ -99,7 +103,8 @@ fun SDGThumbnails(
 fun SDGThumbnails(
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
-    options: SDGThumbnailsOptions,
+    showOptionIcon: SDGThumbnailsShowOptionIcon,
+    showCount: SDGThumbnailsShowCount,
     failureImageBackgroundColor: Color = SDGColor.Neutral0,
     marginValues: PaddingValues = PaddingValues(),
 ) {
@@ -122,7 +127,8 @@ fun SDGThumbnails(
                     thumbnails = thumbnails,
                     type = type,
                     line = line,
-                    options = options,
+                    showOptionIcon = showOptionIcon,
+                    showCount = showCount,
                     rowStartIndex = rowIndex * THUMBNAILS_PER_ROW,
                     failureImageBackgroundColor = failureImageBackgroundColor,
                 )
@@ -135,7 +141,8 @@ internal fun SDGThumbnailRow(
     thumbnails: List<SDGThumbnailUiModel>,
     type: SDGThumbnailsType,
     line: SDGThumbnailsLine,
-    options: SDGThumbnailsOptions,
+    showOptionIcon: SDGThumbnailsShowOptionIcon,
+    showCount: SDGThumbnailsShowCount,
     rowStartIndex: Int,
     failureImageBackgroundColor: Color,
     modifier: Modifier = Modifier,
@@ -145,18 +152,23 @@ internal fun SDGThumbnailRow(
         is SDGThumbnailsLine.MultiLine -> line.showClearIcon
     }
 
+    val overflowCount = if (
+        line is SDGThumbnailsLine.SingleLine &&
+        showCount is SDGThumbnailsShowCount.True &&
+        type.thumbnails.size > THUMBNAILS_PER_ROW
+    ) {
+        (showCount.count ?: (type.thumbnails.size - THUMBNAILS_PER_ROW + 1))
+            .coerceAtMost(maximumValue = THUMBNAIL_OVERFLOW_MAX_COUNT)
+    } else {
+        0
+    }
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(space = SDGSpacing.Spacing8),
     ) {
         thumbnails.forEachIndexed { index, thumbnail ->
             val thumbnailIndex = rowStartIndex + index
-            val shouldShowOverflowOverlay =
-                options.showCount &&
-                    (options.count == null || options.count > 0) &&
-                    line is SDGThumbnailsLine.SingleLine &&
-                    type.thumbnails.size > THUMBNAILS_PER_ROW &&
-                    thumbnailIndex == THUMBNAILS_PER_ROW - 1
 
             Box(
                 modifier = Modifier
@@ -185,10 +197,7 @@ internal fun SDGThumbnailRow(
                     SDGThumbnailPlayButton()
                 }
 
-                if (shouldShowOverflowOverlay) {
-                    val overflowThumbnailCount = (options.count ?: (type.thumbnails.size - thumbnailIndex))
-                        .coerceAtMost(maximumValue = THUMBNAIL_OVERFLOW_MAX_COUNT)
-
+                if (overflowCount > 0 && thumbnailIndex == THUMBNAILS_PER_ROW - 1) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -196,15 +205,17 @@ internal fun SDGThumbnailRow(
                         contentAlignment = Alignment.Center,
                     ) {
                         SDGText(
-                            text = "+$overflowThumbnailCount",
+                            text = "+$overflowCount",
                             textColor = SDGColor.Neutral0,
                             typography = SDGTypography.Body2SB,
                         )
                     }
                 }
 
-                options.optionIcon(thumbnailIndex)?.let { option ->
-                    SDGThumbnailOptionIcon(option = option)
+                if (showOptionIcon is SDGThumbnailsShowOptionIcon.True) {
+                    showOptionIcon.optionIcon(thumbnailIndex)?.let { option ->
+                        SDGThumbnailOptionIcon(option = option)
+                    }
                 }
 
                 if (showClearIcon is SDGThumbnailsShowClearIcon.True) {
@@ -289,7 +300,8 @@ private fun PreviewSDGThumbnails(
     SDGThumbnails(
         type = params.type,
         line = params.line,
-        options = params.options,
+        showOptionIcon = params.showOptionIcon,
+        showCount = params.showCount,
         failureImageBackgroundColor = SDGColor.Neutral0,
         marginValues = PaddingValues(),
     )

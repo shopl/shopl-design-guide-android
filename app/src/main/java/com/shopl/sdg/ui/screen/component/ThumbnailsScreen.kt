@@ -19,8 +19,9 @@ import com.shopl.sdg.component.thumbnail.SDGThumbnails
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailOption
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailUiModel
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsOptions
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowCount
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowOptionIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
 import com.shopl.sdg.scene.ComponentScene
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
@@ -83,27 +84,31 @@ internal fun ThumbnailsScreen(
                             onClick = { index -> photos = photos.removeAt(index) },
                         ),
                     ),
-                    options = SDGThumbnailsOptions { index ->
+                    showOptionIcon = SDGThumbnailsShowOptionIcon.True { index ->
                         val photoId = photos[index].id
                         if (photoId == representativeId) {
-                            SDGThumbnailOption.Check
+                            SDGThumbnailOption.Check(onClick = {})
                         } else {
                             SDGThumbnailOption.More(onClick = { representativeId = photoId })
                         }
                     },
+                    showCount = SDGThumbnailsShowCount.False,
                 )
 
                 ThumbnailsLabel("사진 · 한 줄")
                 SDGThumbnails(
                     type = SDGThumbnailsType.Photo(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
+                    showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+                    showCount = SDGThumbnailsShowCount.True(),
                 )
 
                 ThumbnailsLabel("동영상 · 한 줄")
                 SDGThumbnails(
                     type = SDGThumbnailsType.Video(onClick = {}, thumbnails = photos),
                     line = SDGThumbnailsLine.SingleLine,
-                    options = SDGThumbnailsOptions(showCount = true),
+                    showOptionIcon = SDGThumbnailsShowOptionIcon.False,
+                    showCount = SDGThumbnailsShowCount.True(),
                 )
             }
         },
