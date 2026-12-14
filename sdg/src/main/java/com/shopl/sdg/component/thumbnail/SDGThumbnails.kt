@@ -153,6 +153,7 @@ internal fun SDGThumbnailRow(
             val thumbnailIndex = rowStartIndex + index
             val shouldShowOverflowOverlay =
                 options.showCount &&
+                    (options.count == null || options.count > 0) &&
                     line is SDGThumbnailsLine.SingleLine &&
                     type.thumbnails.size > THUMBNAILS_PER_ROW &&
                     thumbnailIndex == THUMBNAILS_PER_ROW - 1
@@ -203,7 +204,7 @@ internal fun SDGThumbnailRow(
                 }
 
                 options.optionIcon(thumbnailIndex)?.let { option ->
-                    SDGThumbnailOptionIcon(thumbnailId = thumbnail.id, option = option)
+                    SDGThumbnailOptionIcon(option = option)
                 }
 
                 if (showClearIcon is SDGThumbnailsShowClearIcon.True) {

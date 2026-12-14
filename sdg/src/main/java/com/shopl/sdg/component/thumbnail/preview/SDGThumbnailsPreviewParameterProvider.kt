@@ -7,8 +7,6 @@ import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsLine
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsOptions
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsShowClearIcon
 import com.shopl.sdg.component.thumbnail.model.SDGThumbnailsType
-import com.shopl.sdg.template.popup.mini_list.SDGMiniListPopupBodyItemText
-import kotlinx.collections.immutable.persistentListOf
 
 internal class SDGThumbnailsPreviewParameterProvider :
     PreviewParameterProvider<SDGThumbnailsPreviewParams> {
@@ -54,13 +52,7 @@ internal class SDGThumbnailsPreviewParameterProvider :
                 if (index == 0) {
                     SDGThumbnailOption.Check
                 } else {
-                    SDGThumbnailOption.More(
-                        items = persistentListOf(
-                            SDGMiniListPopupBodyItemText.Default("대표 사진으로 지정"),
-                            SDGMiniListPopupBodyItemText.Delete("삭제"),
-                        ),
-                        onClick = {},
-                    )
+                    SDGThumbnailOption.More(onClick = {})
                 }
             },
         ),
