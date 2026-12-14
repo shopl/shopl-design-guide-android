@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Zentriert</string>
     <string name="rich_text_rightalign">Rechtsbündig</string>
     <string name="rich_text_justify">Blocksatz</string>
-    <string name="rich_text_indent">Einrücken</string>
+    <string name="rich_text_blockquote">Blockzitat</string>
     <string name="rich_text_link">Link</string>
 </resources>

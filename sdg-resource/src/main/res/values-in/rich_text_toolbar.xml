@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Rata tengah</string>
     <string name="rich_text_rightalign">Rata kanan</string>
     <string name="rich_text_justify">Rata kiri kanan</string>
-    <string name="rich_text_indent">Tambah inden</string>
+    <string name="rich_text_blockquote">Kutipan blok</string>
     <string name="rich_text_link">Tautan</string>
 </resources>

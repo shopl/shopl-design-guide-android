@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">จัดกึ่งกลาง</string>
     <string name="rich_text_rightalign">จัดชิดขวา</string>
     <string name="rich_text_justify">จัดข้อความชิดขอบทั้งสองด้าน</string>
-    <string name="rich_text_indent">เพิ่มการเยื้อง</string>
+    <string name="rich_text_blockquote">ข้อความอ้างอิง</string>
     <string name="rich_text_link">ลิงก์</string>
 </resources>

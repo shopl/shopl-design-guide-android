@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Căn giữa</string>
     <string name="rich_text_rightalign">Căn phải</string>
     <string name="rich_text_justify">Căn đều hai bên</string>
-    <string name="rich_text_indent">Tăng thụt lề</string>
+    <string name="rich_text_blockquote">Trích dẫn</string>
     <string name="rich_text_link">Liên kết</string>
 </resources>

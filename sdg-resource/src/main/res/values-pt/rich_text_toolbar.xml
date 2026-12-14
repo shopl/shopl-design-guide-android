@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Centralizar</string>
     <string name="rich_text_rightalign">Alinhar à direita</string>
     <string name="rich_text_justify">Justificar</string>
-    <string name="rich_text_indent">Aumentar recuo</string>
+    <string name="rich_text_blockquote">Bloco de citação</string>
     <string name="rich_text_link">Link</string>
 </resources>

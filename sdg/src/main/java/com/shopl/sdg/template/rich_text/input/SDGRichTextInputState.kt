@@ -16,7 +16,7 @@ class SDGRichTextInputState(initialHtml: String = "") {
     var html by mutableStateOf(initialHtml)
         internal set
 
-    /** 에디터가 계산한 본문 글자 수입니다. 첫 계산이 끝나기 전에는 null입니다. */
+    /** 에디터가 계산한 본문의 UTF-16 길이입니다. 첫 계산이 끝나기 전에는 null입니다. */
     var characterCount by mutableStateOf<Int?>(null)
         internal set
 
@@ -48,7 +48,7 @@ class SDGRichTextInputState(initialHtml: String = "") {
             }
         } else {
             if (linkOpen) finishLink()
-            editor?.action(action.name)
+            editor?.action(action.editorAction)
         }
     }
 

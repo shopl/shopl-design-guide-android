@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +38,7 @@ import com.shopl.sdg_resource.R
 /**
  * Rich Text Toolbar의 Link 버튼을 눌렀을 때 툴바 위에 노출되는 URL 입력 영역.
  *
- * URL을 입력하면 확인 버튼이 활성화됩니다. 닫기는 입력을 적용하지 않고 [onDismiss]를 호출합니다.
+ * 기존 URL을 전부 지우고 확인하면 링크를 해제합니다. 닫기는 입력을 적용하지 않고 [onDismiss]를 호출합니다.
  * @version 2.4.61
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=30799-2073&m=dev">Figma</a>
  */
@@ -49,7 +50,8 @@ fun SDGRichTextLinkInput(
     onDismiss: () -> Unit,
     showTopDivider: Boolean = true,
 ) {
-    val canConfirm = url.isNotBlank()
+    val editingLink = rememberSaveable { url.isNotBlank() }
+    val canConfirm = url.isNotBlank() || (editingLink && url.isEmpty())
     Column(modifier = Modifier.fillMaxWidth().background(SDGColor.Neutral0)) {
         if (showTopDivider) HorizontalDivider(thickness = 1.dp, color = SDGColor.Neutral200)
         Column(

@@ -47,6 +47,16 @@ internal fun richTextDocument(): String =
         .tiptap a { color: var(--link); text-decoration: underline; }
         .tiptap a, .tiptap u, .tiptap s { text-decoration-skip-ink: none; }
         .tiptap ol, .tiptap ul { padding-inline-start: 24px; }
+        .tiptap ul[data-type="taskList"] { list-style: none; padding: 0; }
+        .tiptap li[data-type="taskItem"] { display: flex; gap: 4px; }
+        .tiptap img { max-width: 100%; }
+        .tiptap blockquote {
+          margin: 0;
+          border-inline-start: 3px solid ${SDGColor.Neutral250.cssColor()};
+          padding-inline-start: 1em;
+          color: ${SDGColor.Neutral500.cssColor()};
+        }
+        body[data-input][data-disabled] .tiptap blockquote { color: inherit; }
         body[data-input] .tiptap { min-height: ${RICH_TEXT_INPUT_HEIGHT}px; }
         body[data-input][data-disabled] {
           --ink: ${SDGColor.Neutral300.cssColor()};

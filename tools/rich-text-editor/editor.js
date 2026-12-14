@@ -2,6 +2,8 @@
 import 'core-js/es/array/at'
 import 'core-js/es/array/find-last'
 import { Editor, Extension } from '@tiptap/core'
+import { Image } from '@tiptap/extension-image'
+import { TaskItem, TaskList } from '@tiptap/extension-list'
 import { Highlight } from '@tiptap/extension-highlight'
 import { TextAlign } from '@tiptap/extension-text-align'
 import { Placeholder } from '@tiptap/extensions'
@@ -64,8 +66,9 @@ function publishState(current) {
     const doc = current.state.doc
     if (doc === previousDoc) return
     previousDoc = doc
-    const text = doc.textBetween(0, doc.content.size, '\n', node => node.type.name === 'hardBreak' ? '\n' : '')
-    post('content', { html: current.getHTML(), count: Array.from(text).length })
+    // Match Tiptap CharacterCount: UTF-16, no block separator, one unit per leaf (br, img, hr).
+    const text = doc.textBetween(0, doc.content.size, undefined, ' ')
+    post('content', { html: current.getHTML(), count: text.length })
     return
   }
   const state = {
@@ -102,14 +105,18 @@ function createEditor(html, enabled) {
   editor = new Editor({
     element: document.querySelector('#editor'),
     content: html,
+    parseOptions: { preserveWhitespace: true },
     editable: enabled,
     extensions: [
       StarterKit.configure({
         heading: { levels: [1, 2, 3] },
         // Formatting the last block should not append a newline to the user's text.
         ...(input ? { trailingNode: false } : {}),
-        link: { openOnClick: false, autolink: false, linkOnPaste: false },
+        link: { openOnClick: false, autolink: input, linkOnPaste: input },
       }),
+      Image,
+      TaskList,
+      TaskItem.configure({ nested: true }),
       Highlight,
       TextAlign.configure({ types: ['paragraph', 'heading'] }),
       ParagraphIndent,
@@ -183,7 +190,7 @@ window.sdgRichText = {
         editor.setEditable(update.enabled, false)
       }
       if (update.html !== undefined && update.html !== editor.getHTML()) {
-        editor.chain().setContent(update.html, { emitUpdate: false }).setMeta('addToHistory', false).run()
+        editor.chain().setContent(update.html, { emitUpdate: false, parseOptions: editor.options.parseOptions }).setMeta('addToHistory', false).run()
       } else if (update.placeholder !== undefined) {
         editor.view.dispatch(editor.state.tr)
       }

@@ -17,6 +17,6 @@
     <string name="rich_text_centeralign">Középre igazítás</string>
     <string name="rich_text_rightalign">Jobbra igazítás</string>
     <string name="rich_text_justify">Sorkizárás</string>
-    <string name="rich_text_indent">Behúzás növelése</string>
+    <string name="rich_text_blockquote">Idézetblokk</string>
     <string name="rich_text_link">Hivatkozás</string>
 </resources>

@@ -25,7 +25,7 @@ export function toolbarState(editor) {
   for (const [action, alignment] of Object.entries(alignments)) {
     if ((block.textAlign || 'left') === alignment) selected.push(action)
   }
-  if (block.indent) selected.push('Indent')
+  if (editor.isActive('blockquote')) selected.push('Blockquote')
   if (editor.isActive('link')) selected.push('Link')
   return {
     selected, canUndo: editor.can().undo(), canRedo: editor.can().redo(),
@@ -43,10 +43,7 @@ export function runAction(editor, action) {
     case 'Redo': return chain.redo().run()
     case 'BulletList': return chain.toggleBulletList().run()
     case 'NumberList': return chain.toggleOrderedList().run()
-    case 'Indent': {
-      const indent = blockAttributes(editor).indent ? null : '24px'
-      return chain.updateAttributes('paragraph', { indent }).updateAttributes('heading', { indent }).run()
-    }
+    case 'Blockquote': return chain.toggleBlockquote().run()
   }
 }
 
@@ -54,6 +51,7 @@ export function finishLink(editor, selection, value) {
   const { anchor, head } = selection
   const chain = editor.chain().setTextSelection({ from: anchor, to: head }).focus()
   if (value == null) return chain.run()
+  if (value === '') return chain.unsetLink({ extendEmptyMarkRange: true }).run()
   const href = /^[a-z][a-z\d+.-]*:/i.test(value) ? value : 'https://' + value
   try {
     if (!['http:', 'https:'].includes(new URL(href).protocol)) return chain.run()
