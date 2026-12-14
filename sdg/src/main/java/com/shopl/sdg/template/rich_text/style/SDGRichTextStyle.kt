@@ -3,6 +3,7 @@ package com.shopl.sdg.template.rich_text.style
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.shopl.sdg_common.foundation.SDGColor
+import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import com.shopl.sdg_common.foundation.typography.SDGTypography
 
 internal const val RICH_TEXT_INPUT_HEIGHT = 200
@@ -53,7 +54,7 @@ internal fun richTextDocument(): String =
         .tiptap blockquote {
           margin: 0;
           border-inline-start: 3px solid ${SDGColor.Neutral250.cssColor()};
-          padding-inline-start: 1em;
+          padding-inline-start: ${SDGSpacing.Spacing8.value}px;
           color: ${SDGColor.Neutral500.cssColor()};
         }
         body[data-input][data-disabled] .tiptap blockquote { color: inherit; }
