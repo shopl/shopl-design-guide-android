@@ -28,6 +28,8 @@ import com.shopl.sdg_common.ui.components.SDGAsyncImage
 import com.shopl.sdg_common.ui.components.SDGImage
 import com.shopl.sdg_resource.R
 
+private typealias ResId = Int
+
 private const val PLAY_BACKGROUND_ALPHA = 0.5f
 private const val PLAY_ROTATION_DEGREES = 90f
 
@@ -79,7 +81,7 @@ private fun ThumbnailImage(
             previewContent = {
                 SDGImage(
                     modifier = Modifier.fillMaxSize(),
-                    resId = state.imageModel as? Int ?: R.drawable.empty_detail_payment,
+                    resId = state.imageModel as? ResId ?: R.drawable.empty_detail_payment,
                     color = null,
                     contentScale = ContentScale.Crop,
                 )
