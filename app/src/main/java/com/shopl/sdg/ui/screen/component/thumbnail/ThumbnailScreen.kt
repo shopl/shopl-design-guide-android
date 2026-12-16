@@ -47,7 +47,7 @@ private fun ThumbnailSamples() {
     var lastAction by rememberSaveable { mutableStateOf("사진이나 아이콘을 눌러 보세요.") }
     var retried by rememberSaveable { mutableStateOf(false) }
     val image = rememberThumbnailSampleImage()
-    val photo = SDGThumbnailState.Default(imageModel = image) { lastAction = "사진 선택" }
+    val photo = SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) { lastAction = "사진 선택" }
     val video = SDGThumbnailState.Default(imageModel = image) { lastAction = "동영상 선택" }
     val clear = SDGThumbnailShowClearIcon.True { lastAction = "삭제" }
     val check = SDGThumbnailShowLeftIcon.True(
@@ -84,7 +84,6 @@ private fun ThumbnailSamples() {
                 state = photo,
                 showClearIcon = SDGThumbnailShowClearIcon.False,
                 showLeftIcon = more,
-                showPlayIcon = false,
             )
         }
         ThumbnailSampleRow("사진 · 삭제") {
@@ -92,7 +91,6 @@ private fun ThumbnailSamples() {
                 state = photo,
                 showClearIcon = clear,
                 showLeftIcon = SDGThumbnailShowLeftIcon.False,
-                showPlayIcon = false,
             )
         }
         ThumbnailSampleRow("동영상 · 재생 색상 변경") {

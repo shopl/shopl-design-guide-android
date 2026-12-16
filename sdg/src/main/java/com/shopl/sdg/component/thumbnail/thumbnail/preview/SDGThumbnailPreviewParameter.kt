@@ -16,6 +16,5 @@ internal data class SDGThumbnailPreviewParameter(
         backgroundColor = SDGColor.Neutral900,
         onClick = {},
     ),
-    val showPlayIcon: Boolean = true,
     val playIconColor: Color = SDGColor.Neutral0,
 )

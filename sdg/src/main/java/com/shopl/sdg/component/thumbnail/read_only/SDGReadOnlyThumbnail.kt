@@ -20,19 +20,16 @@ import com.shopl.sdg.component.thumbnail.read_only.preview.SDGReadOnlyThumbnailP
  *
  * @version 2.5.67
  * @param state 이미지 표시 상태와 선택 또는 재시도 동작
- * @param showPlayIcon 기본 상태에서 동영상 재생 아이콘을 표시할지 여부
  * @param marginValues 컴포넌트 외부 여백
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31388-1238&m=dev">Figma</a>
  */
 @Composable
 fun SDGReadOnlyThumbnail(
     state: SDGThumbnailState,
-    showPlayIcon: Boolean = true,
     marginValues: PaddingValues = PaddingValues(),
 ) {
     ThumbnailContent(
         state = state,
-        showPlayIcon = showPlayIcon,
         marginValues = marginValues,
     )
 }
@@ -44,9 +41,6 @@ private fun PreviewSDGReadOnlyThumbnail(
     parameter: SDGReadOnlyThumbnailPreviewParameter,
 ) {
     Box(modifier = Modifier.size(70.dp)) {
-        SDGReadOnlyThumbnail(
-            state = parameter.state,
-            showPlayIcon = parameter.showPlayIcon,
-        )
+        SDGReadOnlyThumbnail(state = parameter.state)
     }
 }
