@@ -53,6 +53,7 @@ internal val componentScenes = persistentListOf(
     ComponentScene.TextInput.FixedTextInput,
     ComponentScene.TextInput.UnderlineInput,
     ComponentScene.TextInput.LoginInput,
+    ComponentScene.Thumbnail,
     ComponentScene.ReadOnlyThumbnail,
     ComponentScene.Thumbnails,
     ComponentScene.TimePicker,

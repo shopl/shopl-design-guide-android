@@ -2,6 +2,7 @@ package com.shopl.sdg.component.thumbnail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.shopl.sdg_common.ext.clickable
@@ -39,6 +41,8 @@ internal fun ThumbnailContent(
     state: SDGThumbnailState,
     showPlayIcon: Boolean,
     marginValues: PaddingValues,
+    playIconColor: Color = SDGColor.Neutral0,
+    actions: @Composable BoxScope.() -> Unit = {},
 ) {
     Box(
         modifier = Modifier
@@ -49,7 +53,12 @@ internal fun ThumbnailContent(
         contentAlignment = Alignment.Center,
     ) {
         when (state) {
-            is SDGThumbnailState.Default -> ThumbnailImage(state = state, showPlayIcon = showPlayIcon)
+            is SDGThumbnailState.Default -> ThumbnailImage(state = state) {
+                if (showPlayIcon) {
+                    ThumbnailPlayIcon(iconColor = playIconColor)
+                }
+                actions()
+            }
             is SDGThumbnailState.Retry -> ThumbnailRetry(onClick = state.onClick)
             SDGThumbnailState.Empty -> SDGImage(
                 modifier = Modifier.size(20.dp),
@@ -63,7 +72,7 @@ internal fun ThumbnailContent(
 @Composable
 private fun ThumbnailImage(
     state: SDGThumbnailState.Default,
-    showPlayIcon: Boolean,
+    overlay: @Composable () -> Unit,
 ) {
     var failed by remember(state.imageModel) { mutableStateOf(false) }
 
@@ -87,9 +96,7 @@ private fun ThumbnailImage(
                 )
             },
         )
-        if (showPlayIcon) {
-            ThumbnailPlayIcon()
-        }
+        overlay()
     }
 }
 
@@ -110,7 +117,7 @@ private fun ThumbnailRetry(onClick: () -> Unit) {
 }
 
 @Composable
-private fun ThumbnailPlayIcon() {
+private fun ThumbnailPlayIcon(iconColor: Color) {
     Box(
         modifier = Modifier
             .size(20.dp)
@@ -123,7 +130,7 @@ private fun ThumbnailPlayIcon() {
                 .offset(x = SDGSpacing.Spacing1)
                 .rotate(PLAY_ROTATION_DEGREES),
             resId = R.drawable.ic_common_triangleup,
-            color = SDGColor.Neutral0,
+            color = iconColor,
         )
     }
 }

@@ -23,6 +23,7 @@ import com.shopl.sdg.ui.screen.component.button.GhostButtonScreen
 import com.shopl.sdg.ui.screen.component.textinput.FixedTextInputScreen
 import com.shopl.sdg.ui.screen.component.textinput.SimpleTextInputScreen
 import com.shopl.sdg.ui.screen.component.thumbnail.ReadOnlyThumbnailScreen
+import com.shopl.sdg.ui.screen.component.thumbnail.ThumbnailScreen
 
 /**
  * SDG - Component
@@ -548,6 +549,19 @@ internal sealed class ComponentScene(
             override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
                 throw IllegalStateException("Not implemented")
             }
+        }
+    }
+
+    data object Thumbnail : ComponentScene(
+        displayLabel = "Thumbnail",
+        implemented = true,
+    ) {
+        @Composable
+        override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
+            ThumbnailScreen(
+                onClickBack = backToScene,
+                onClickMenu = { moveToScene(Menu) },
+            )
         }
     }
 
