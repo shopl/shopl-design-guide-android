@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -74,9 +73,9 @@ private fun ThumbnailImage(
                 .fillMaxSize()
                 .clickable(onClick = state.onClick),
             imageModel = state.imageModel,
-            contentScale = ContentScale.Crop,
+            onError = { failed = true },
             isUseShimmer = true,
-            failureImage = { LaunchedEffect(Unit) { failed = true } },
+            contentScale = ContentScale.Crop,
             previewContent = {
                 SDGImage(
                     modifier = Modifier.fillMaxSize(),
