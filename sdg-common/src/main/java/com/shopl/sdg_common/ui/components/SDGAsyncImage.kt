@@ -47,13 +47,7 @@ fun SDGAsyncImage(
     filterQuality: FilterQuality = DefaultFilterQuality,
     colorFilter: ColorFilter? = null,
     contentDescription: String? = null,
-    previewContent: (@Composable (() -> Unit)) = {
-        SDGImage(
-            resId = R.drawable.ic_common_photo,
-            color = SDGColor.Neutral0,
-            modifier = modifier,
-        )
-    },
+    previewContent: @Composable () -> Unit = { DefaultPreviewImage(modifier) },
 ) {
     SDGAsyncImage(
         modifier = modifier,
@@ -99,20 +93,8 @@ fun SDGAsyncImage(
     filterQuality: FilterQuality = DefaultFilterQuality,
     colorFilter: ColorFilter? = null,
     contentDescription: String? = null,
-    previewContent: (@Composable (() -> Unit)) = {
-        SDGImage(
-            resId = R.drawable.ic_common_photo,
-            color = SDGColor.Neutral0,
-            modifier = modifier,
-        )
-    },
+    previewContent: @Composable () -> Unit = { DefaultPreviewImage(modifier) },
 ) {
-    if (LocalInspectionMode.current) {
-        previewContent()
-
-        return
-    }
-
     SDGAsyncImageContent(
         modifier = modifier,
         imageModel = imageModel,
@@ -122,6 +104,45 @@ fun SDGAsyncImage(
         filterQuality = filterQuality,
         colorFilter = colorFilter,
         contentDescription = contentDescription,
+        previewContent = previewContent,
+    )
+}
+
+/**
+ * 이미지 로드 실패를 [onError]로 전달합니다. 실패 화면은 호출부에서 처리합니다.
+ *
+ * @param modifier 이미지에 적용할 Modifier
+ * @param imageModel 불러올 이미지 모델(URL, URI, 리소스 ID 등)
+ * @param onError 이미지 요청이 실패했을 때 호출할 콜백
+ * @param isUseShimmer 로딩 중 Shimmer 애니메이션 사용 여부
+ * @param contentScale 이미지 크기 조절 방식
+ * @param filterQuality 이미지 필터링 품질
+ * @param colorFilter 이미지에 적용할 색상 필터
+ * @param contentDescription 스크린 리더용 설명
+ * @param previewContent Preview에서 표시할 Composable
+ */
+@Composable
+fun SDGAsyncImage(
+    modifier: Modifier,
+    imageModel: Any?,
+    onError: () -> Unit,
+    isUseShimmer: Boolean = false,
+    contentScale: ContentScale = ContentScale.Fit,
+    filterQuality: FilterQuality = DefaultFilterQuality,
+    colorFilter: ColorFilter? = null,
+    contentDescription: String? = null,
+    previewContent: @Composable () -> Unit = { DefaultPreviewImage(modifier) },
+) {
+    SDGAsyncImageContent(
+        modifier = modifier,
+        imageModel = imageModel,
+        isUseShimmer = isUseShimmer,
+        onError = onError,
+        contentScale = contentScale,
+        filterQuality = filterQuality,
+        colorFilter = colorFilter,
+        contentDescription = contentDescription,
+        previewContent = previewContent,
     )
 }
 
@@ -130,12 +151,19 @@ private fun SDGAsyncImageContent(
     modifier: Modifier,
     imageModel: Any?,
     isUseShimmer: Boolean,
-    failureImage: @Composable (() -> Unit),
     contentScale: ContentScale,
     filterQuality: FilterQuality,
     colorFilter: ColorFilter?,
     contentDescription: String?,
+    previewContent: @Composable () -> Unit,
+    failureImage: (@Composable () -> Unit)? = null,
+    onError: (() -> Unit)? = null,
 ) {
+    if (LocalInspectionMode.current) {
+        previewContent()
+        return
+    }
+
     var imageState by remember(imageModel) {
         mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty)
     }
@@ -148,7 +176,12 @@ private fun SDGAsyncImageContent(
         AsyncImage(
             model = imageModel,
             contentDescription = if (isSuccess) contentDescription else null,
-            onState = { imageState = it },
+            onState = { state ->
+                imageState = state
+                if (state is AsyncImagePainter.State.Error) {
+                    onError?.invoke()
+                }
+            },
             contentScale = contentScale,
             alpha = if (isSuccess) 1f else 0f,
             colorFilter = colorFilter,
@@ -160,9 +193,18 @@ private fun SDGAsyncImageContent(
         }
 
         if (imageState is AsyncImagePainter.State.Error) {
-            failureImage()
+            failureImage?.invoke()
         }
     }
+}
+
+@Composable
+private fun DefaultPreviewImage(modifier: Modifier) {
+    SDGImage(
+        resId = R.drawable.ic_common_photo,
+        color = SDGColor.Neutral0,
+        modifier = modifier,
+    )
 }
 
 @Preview(
