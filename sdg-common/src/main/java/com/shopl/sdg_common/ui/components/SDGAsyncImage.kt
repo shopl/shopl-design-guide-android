@@ -52,7 +52,6 @@ fun SDGAsyncImage(
     SDGAsyncImage(
         modifier = modifier,
         imageModel = imageModel,
-        onError = {},
         isUseShimmer = isUseShimmer,
         failureImage = {
             failureImageResourceId?.let { resourceId ->
@@ -96,10 +95,9 @@ fun SDGAsyncImage(
     contentDescription: String? = null,
     previewContent: @Composable () -> Unit = { DefaultPreviewImage(modifier) },
 ) {
-    SDGAsyncImage(
+    SDGAsyncImageContent(
         modifier = modifier,
         imageModel = imageModel,
-        onError = {},
         isUseShimmer = isUseShimmer,
         failureImage = failureImage,
         contentScale = contentScale,
@@ -111,13 +109,12 @@ fun SDGAsyncImage(
 }
 
 /**
- * 이미지 로드 실패를 호출부에 전달합니다.
+ * 이미지 로드 실패를 [onError]로 전달합니다. 실패 화면은 호출부에서 처리합니다.
  *
  * @param modifier 이미지에 적용할 Modifier
  * @param imageModel 불러올 이미지 모델(URL, URI, 리소스 ID 등)
  * @param onError 이미지 요청이 실패했을 때 호출할 콜백
  * @param isUseShimmer 로딩 중 Shimmer 애니메이션 사용 여부
- * @param failureImage 실패 시 이미지 영역에 표시할 Composable
  * @param contentScale 이미지 크기 조절 방식
  * @param filterQuality 이미지 필터링 품질
  * @param colorFilter 이미지에 적용할 색상 필터
@@ -130,29 +127,22 @@ fun SDGAsyncImage(
     imageModel: Any?,
     onError: () -> Unit,
     isUseShimmer: Boolean = false,
-    failureImage: @Composable () -> Unit = {},
     contentScale: ContentScale = ContentScale.Fit,
     filterQuality: FilterQuality = DefaultFilterQuality,
     colorFilter: ColorFilter? = null,
     contentDescription: String? = null,
     previewContent: @Composable () -> Unit = { DefaultPreviewImage(modifier) },
 ) {
-    if (LocalInspectionMode.current) {
-        previewContent()
-
-        return
-    }
-
     SDGAsyncImageContent(
         modifier = modifier,
         imageModel = imageModel,
-        onError = onError,
         isUseShimmer = isUseShimmer,
-        failureImage = failureImage,
+        onError = onError,
         contentScale = contentScale,
         filterQuality = filterQuality,
         colorFilter = colorFilter,
         contentDescription = contentDescription,
+        previewContent = previewContent,
     )
 }
 
@@ -160,14 +150,20 @@ fun SDGAsyncImage(
 private fun SDGAsyncImageContent(
     modifier: Modifier,
     imageModel: Any?,
-    onError: () -> Unit,
     isUseShimmer: Boolean,
-    failureImage: @Composable (() -> Unit),
     contentScale: ContentScale,
     filterQuality: FilterQuality,
     colorFilter: ColorFilter?,
     contentDescription: String?,
+    previewContent: @Composable () -> Unit,
+    failureImage: (@Composable () -> Unit)? = null,
+    onError: (() -> Unit)? = null,
 ) {
+    if (LocalInspectionMode.current) {
+        previewContent()
+        return
+    }
+
     var imageState by remember(imageModel) {
         mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty)
     }
@@ -183,7 +179,7 @@ private fun SDGAsyncImageContent(
             onState = { state ->
                 imageState = state
                 if (state is AsyncImagePainter.State.Error) {
-                    onError()
+                    onError?.invoke()
                 }
             },
             contentScale = contentScale,
@@ -197,7 +193,7 @@ private fun SDGAsyncImageContent(
         }
 
         if (imageState is AsyncImagePainter.State.Error) {
-            failureImage()
+            failureImage?.invoke()
         }
     }
 }
