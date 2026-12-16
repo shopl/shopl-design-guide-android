@@ -9,6 +9,7 @@ import com.shopl.sdg.ui.screen.template.CustomHistoryScreen
 import com.shopl.sdg.ui.screen.template.RichTextInputScreen
 import com.shopl.sdg.ui.screen.template.RichTextToolbarScreen
 import com.shopl.sdg.ui.screen.template.RichTextViewScreen
+import com.shopl.sdg.ui.screen.template.SingleThumbnailsScreen
 import com.shopl.sdg.ui.screen.template.TextNaviScreen
 
 /**
@@ -453,6 +454,19 @@ internal sealed class TemplateScene(
         @Composable
         override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
             throw IllegalStateException("Not implemented")
+        }
+    }
+
+    data object SingleThumbnails : TemplateScene(
+        displayLabel = "Single Thumbnails",
+        implemented = true,
+    ) {
+        @Composable
+        override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
+            SingleThumbnailsScreen(
+                onClickBack = backToScene,
+                onClickMenu = { moveToScene(Menu) },
+            )
         }
     }
 }
