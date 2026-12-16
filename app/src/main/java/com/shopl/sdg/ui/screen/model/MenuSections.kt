@@ -176,5 +176,6 @@ internal val templateMenuSection = MenuSectionUiModel(
             ),
         ),
         TemplateScene.RadioLabel.toMenuUiModel(),
+        TemplateScene.SingleThumbnails.toMenuUiModel(),
     )
 )

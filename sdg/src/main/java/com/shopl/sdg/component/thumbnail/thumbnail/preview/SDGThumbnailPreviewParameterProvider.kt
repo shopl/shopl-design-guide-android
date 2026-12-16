@@ -8,6 +8,12 @@ import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_resource.R
 
 internal class SDGThumbnailPreviewParameterProvider : PreviewParameterProvider<SDGThumbnailPreviewParameter> {
+    private val photo = SDGThumbnailState.Default(
+        imageModel = R.drawable.empty_detail_payment,
+        showPlayIcon = false,
+        onClick = {},
+    )
+
     override val values = sequenceOf(
         동영상_기본(),
         동영상_재생_아이콘_색상_변경(),
@@ -28,29 +34,29 @@ internal class SDGThumbnailPreviewParameterProvider : PreviewParameterProvider<S
     )
 
     private fun 사진_더보기() = SDGThumbnailPreviewParameter(
+        state = photo,
         showLeftIcon = SDGThumbnailShowLeftIcon.True(
             iconResId = R.drawable.ic_common_more,
             iconColor = SDGColor.Primary400,
             backgroundColor = SDGColor.Neutral0,
             onClick = {},
         ),
-        showPlayIcon = false,
     )
 
     private fun 사진_삭제만_표시() = SDGThumbnailPreviewParameter(
+        state = photo,
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
-        showPlayIcon = false,
     )
 
     private fun 사진_좌측만_표시() = SDGThumbnailPreviewParameter(
+        state = photo,
         showClearIcon = SDGThumbnailShowClearIcon.False,
-        showPlayIcon = false,
     )
 
     private fun 사진_아이콘_미표시() = SDGThumbnailPreviewParameter(
+        state = photo,
         showClearIcon = SDGThumbnailShowClearIcon.False,
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
-        showPlayIcon = false,
     )
 
     private fun 재시도() = SDGThumbnailPreviewParameter(state = SDGThumbnailState.Retry(onClick = {}))

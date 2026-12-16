@@ -41,7 +41,6 @@ import com.shopl.sdg_resource.R
  * @param state 이미지 표시 상태와 선택 또는 재시도 동작
  * @param showClearIcon 기본 상태에서 우측 상단 삭제 버튼 표시 여부와 클릭 동작
  * @param showLeftIcon 기본 상태에서 좌측 상단 버튼 표시 여부와 아이콘, 배경 색상 및 클릭 동작
- * @param showPlayIcon 기본 상태에서 동영상 재생 아이콘을 표시할지 여부
  * @param playIconColor 재생 아이콘 색상
  * @param marginValues 컴포넌트 외부 여백
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31388-1036&m=dev">Figma</a>
@@ -51,13 +50,11 @@ fun SDGThumbnail(
     state: SDGThumbnailState,
     showClearIcon: SDGThumbnailShowClearIcon,
     showLeftIcon: SDGThumbnailShowLeftIcon,
-    showPlayIcon: Boolean = true,
     playIconColor: Color = SDGColor.Neutral0,
     marginValues: PaddingValues = PaddingValues(),
 ) {
     ThumbnailContent(
         state = state,
-        showPlayIcon = showPlayIcon,
         playIconColor = playIconColor,
         marginValues = marginValues,
     ) {
@@ -121,7 +118,6 @@ private fun PreviewSDGThumbnail(
             state = parameter.state,
             showClearIcon = parameter.showClearIcon,
             showLeftIcon = parameter.showLeftIcon,
-            showPlayIcon = parameter.showPlayIcon,
             playIconColor = parameter.playIconColor,
         )
     }

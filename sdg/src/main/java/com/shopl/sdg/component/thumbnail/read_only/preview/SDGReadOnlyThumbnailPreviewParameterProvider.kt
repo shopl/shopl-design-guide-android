@@ -15,8 +15,11 @@ internal class SDGReadOnlyThumbnailPreviewParameterProvider :
     )
 
     private fun 기본_사진() = SDGReadOnlyThumbnailPreviewParameter(
-        state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
-        showPlayIcon = false,
+        state = SDGThumbnailState.Default(
+            imageModel = R.drawable.empty_detail_payment,
+            showPlayIcon = false,
+            onClick = {},
+        ),
     )
 
     private fun 기본_동영상() = SDGReadOnlyThumbnailPreviewParameter(

@@ -5,10 +5,12 @@ sealed interface SDGThumbnailState {
 
     /**
      * @param imageModel 썸네일 이미지의 URL, URI 또는 리소스 ID
+     * @param showPlayIcon 동영상 재생 아이콘 표시 여부
      * @param onClick 사진 뷰어 또는 동영상 플레이어를 여는 동작
      */
     data class Default(
         val imageModel: Any,
+        val showPlayIcon: Boolean = true,
         val onClick: () -> Unit,
     ) : SDGThumbnailState
 
