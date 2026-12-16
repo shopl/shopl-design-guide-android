@@ -12,6 +12,7 @@ import com.shopl.sdg.ui.screen.component.FixedTabScreen
 import com.shopl.sdg.ui.screen.component.IconLabelScreen
 import com.shopl.sdg.ui.screen.component.IconTabScreen
 import com.shopl.sdg.ui.screen.component.LinearProgressScreen
+import com.shopl.sdg.ui.screen.component.ReadOnlyThumbnailScreen
 import com.shopl.sdg.ui.screen.component.ScrollTabScreen
 import com.shopl.sdg.ui.screen.component.SelectInputScreen
 import com.shopl.sdg.ui.screen.component.TimeSelectInputScreen
@@ -547,6 +548,19 @@ internal sealed class ComponentScene(
             override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
                 throw IllegalStateException("Not implemented")
             }
+        }
+    }
+
+    data object ReadOnlyThumbnail : ComponentScene(
+        displayLabel = "Read Only Thumbnail",
+        implemented = true,
+    ) {
+        @Composable
+        override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
+            ReadOnlyThumbnailScreen(
+                onClickBack = backToScene,
+                onClickMenu = { moveToScene(Menu) },
+            )
         }
     }
 

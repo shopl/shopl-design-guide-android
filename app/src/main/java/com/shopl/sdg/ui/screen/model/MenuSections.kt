@@ -90,6 +90,7 @@ internal val componentMenuSection = MenuSectionUiModel(
                 ComponentScene.TextInput.LoginInput.toMenuUiModel(),
             )
         ),
+        ComponentScene.ReadOnlyThumbnail.toMenuUiModel(),
         ComponentScene.Thumbnails.toMenuUiModel(),
         ComponentScene.TimePicker.toMenuUiModel(),
         ComponentScene.TimeSelectInput.toMenuUiModel(),

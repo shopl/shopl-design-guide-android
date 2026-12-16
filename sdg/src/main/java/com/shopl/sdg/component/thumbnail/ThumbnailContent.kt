@@ -1,0 +1,129 @@
+package com.shopl.sdg.component.thumbnail
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import com.shopl.sdg.component.thumbnail.model.SDGThumbnailState
+import com.shopl.sdg_common.ext.clickable
+import com.shopl.sdg_common.foundation.SDGColor
+import com.shopl.sdg_common.foundation.SDGCornerRadius
+import com.shopl.sdg_common.foundation.spacing.SDGSpacing
+import com.shopl.sdg_common.ui.components.SDGAsyncImage
+import com.shopl.sdg_common.ui.components.SDGImage
+import com.shopl.sdg_resource.R
+
+private const val PLAY_BACKGROUND_ALPHA = 0.5f
+private const val PLAY_ROTATION_DEGREES = 90f
+
+/** 읽기 전용과 첨부용 썸네일에서 함께 사용하는 이미지·재시도·빈 상태를 표시합니다. */
+@Composable
+internal fun ThumbnailContent(
+    state: SDGThumbnailState,
+    showPlayIcon: Boolean,
+    marginValues: PaddingValues,
+) {
+    Box(
+        modifier = Modifier
+            .padding(marginValues)
+            .aspectRatio(1f)
+            .clip(SDGCornerRadius.BoxRadius.Radius12)
+            .background(SDGColor.Neutral0),
+        contentAlignment = Alignment.Center,
+    ) {
+        when (state) {
+            is SDGThumbnailState.Default -> ThumbnailImage(state = state, showPlayIcon = showPlayIcon)
+            is SDGThumbnailState.Retry -> ThumbnailRetry(onClick = state.onClick)
+            SDGThumbnailState.Empty -> SDGImage(
+                modifier = Modifier.size(20.dp),
+                resId = R.drawable.ic_common_photo,
+                color = SDGColor.Neutral250,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ThumbnailImage(
+    state: SDGThumbnailState.Default,
+    showPlayIcon: Boolean,
+) {
+    var failed by remember(state.imageModel) { mutableStateOf(false) }
+
+    if (failed) {
+        ThumbnailRetry(onClick = { failed = false })
+    } else {
+        SDGAsyncImage(
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable(onClick = state.onClick),
+            imageModel = state.imageModel,
+            contentScale = ContentScale.Crop,
+            isUseShimmer = true,
+            failureImage = { LaunchedEffect(Unit) { failed = true } },
+            previewContent = {
+                SDGImage(
+                    modifier = Modifier.fillMaxSize(),
+                    resId = state.imageModel as? Int ?: R.drawable.empty_detail_payment,
+                    color = null,
+                    contentScale = ContentScale.Crop,
+                )
+            },
+        )
+        if (showPlayIcon) {
+            ThumbnailPlayIcon()
+        }
+    }
+}
+
+@Composable
+private fun ThumbnailRetry(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        SDGImage(
+            modifier = Modifier.size(20.dp),
+            resId = R.drawable.ic_common_refresh_s,
+            color = SDGColor.Neutral500,
+        )
+    }
+}
+
+@Composable
+private fun ThumbnailPlayIcon() {
+    Box(
+        modifier = Modifier
+            .size(20.dp)
+            .background(color = SDGColor.Neutral700.copy(alpha = PLAY_BACKGROUND_ALPHA), shape = CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        SDGImage(
+            modifier = Modifier
+                .size(14.dp)
+                .offset(x = SDGSpacing.Spacing1)
+                .rotate(PLAY_ROTATION_DEGREES),
+            resId = R.drawable.ic_common_triangleup,
+            color = SDGColor.Neutral0,
+        )
+    }
+}
