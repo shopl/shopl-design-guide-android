@@ -1,4 +1,4 @@
-package com.shopl.sdg.ui.screen.component
+package com.shopl.sdg.ui.screen.component.thumbnail
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,8 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.shopl.sdg.component.thumbnail.SDGReadOnlyThumbnail
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.read_only.SDGReadOnlyThumbnail
 import com.shopl.sdg.scene.ComponentScene
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.theme.ShoplDesignGuideTheme

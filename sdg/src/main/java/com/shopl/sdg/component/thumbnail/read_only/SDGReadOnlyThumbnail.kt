@@ -1,4 +1,4 @@
-package com.shopl.sdg.component.thumbnail
+package com.shopl.sdg.component.thumbnail.read_only
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -8,9 +8,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailState
-import com.shopl.sdg.component.thumbnail.preview.SDGReadOnlyThumbnailPreviewParameter
-import com.shopl.sdg.component.thumbnail.preview.SDGReadOnlyThumbnailPreviewParameterProvider
+import com.shopl.sdg.component.thumbnail.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.ThumbnailContent
+import com.shopl.sdg.component.thumbnail.read_only.preview.SDGReadOnlyThumbnailPreviewParameter
+import com.shopl.sdg.component.thumbnail.read_only.preview.SDGReadOnlyThumbnailPreviewParameterProvider
 
 /**
  * SDG - Component - Read Only Thumbnail

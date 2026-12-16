@@ -12,7 +12,6 @@ import com.shopl.sdg.ui.screen.component.FixedTabScreen
 import com.shopl.sdg.ui.screen.component.IconLabelScreen
 import com.shopl.sdg.ui.screen.component.IconTabScreen
 import com.shopl.sdg.ui.screen.component.LinearProgressScreen
-import com.shopl.sdg.ui.screen.component.ReadOnlyThumbnailScreen
 import com.shopl.sdg.ui.screen.component.ScrollTabScreen
 import com.shopl.sdg.ui.screen.component.SelectInputScreen
 import com.shopl.sdg.ui.screen.component.TimeSelectInputScreen
@@ -23,6 +22,7 @@ import com.shopl.sdg.ui.screen.component.button.FloatingButtonScreen
 import com.shopl.sdg.ui.screen.component.button.GhostButtonScreen
 import com.shopl.sdg.ui.screen.component.textinput.FixedTextInputScreen
 import com.shopl.sdg.ui.screen.component.textinput.SimpleTextInputScreen
+import com.shopl.sdg.ui.screen.component.thumbnail.ReadOnlyThumbnailScreen
 
 /**
  * SDG - Component

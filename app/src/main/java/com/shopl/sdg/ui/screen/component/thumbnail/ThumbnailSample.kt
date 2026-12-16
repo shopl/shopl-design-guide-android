@@ -1,4 +1,4 @@
-package com.shopl.sdg.ui.screen.component
+package com.shopl.sdg.ui.screen.component.thumbnail
 
 import android.graphics.drawable.LayerDrawable
 import androidx.compose.foundation.layout.Arrangement

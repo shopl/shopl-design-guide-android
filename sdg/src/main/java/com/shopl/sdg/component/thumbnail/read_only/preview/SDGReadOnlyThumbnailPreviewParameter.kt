@@ -1,6 +1,6 @@
-package com.shopl.sdg.component.thumbnail.preview
+package com.shopl.sdg.component.thumbnail.read_only.preview
 
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.SDGThumbnailState
 
 internal data class SDGReadOnlyThumbnailPreviewParameter(
     val state: SDGThumbnailState,

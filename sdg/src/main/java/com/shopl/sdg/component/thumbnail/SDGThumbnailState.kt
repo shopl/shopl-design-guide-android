@@ -1,4 +1,4 @@
-package com.shopl.sdg.component.thumbnail.model
+package com.shopl.sdg.component.thumbnail
 
 /** 단일 썸네일의 이미지 표시 상태와 선택 동작 */
 sealed interface SDGThumbnailState {

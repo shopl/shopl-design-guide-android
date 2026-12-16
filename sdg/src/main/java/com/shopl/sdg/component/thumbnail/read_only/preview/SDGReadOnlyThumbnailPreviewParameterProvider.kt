@@ -1,7 +1,7 @@
-package com.shopl.sdg.component.thumbnail.preview
+package com.shopl.sdg.component.thumbnail.read_only.preview
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import com.shopl.sdg.component.thumbnail.model.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.SDGThumbnailState
 import com.shopl.sdg_resource.R
 
 internal class SDGReadOnlyThumbnailPreviewParameterProvider :
