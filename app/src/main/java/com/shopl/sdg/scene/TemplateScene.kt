@@ -12,6 +12,7 @@ import com.shopl.sdg.ui.screen.template.RichTextToolbarScreen
 import com.shopl.sdg.ui.screen.template.RichTextViewScreen
 import com.shopl.sdg.ui.screen.template.SingleThumbnailsScreen
 import com.shopl.sdg.ui.screen.template.TextNaviScreen
+import com.shopl.sdg.ui.screen.template.ToastPopupScreen
 
 /**
  * SDG - Template
@@ -360,11 +361,14 @@ internal sealed class TemplateScene(
 
         data object ToastPopup : Popup(
             displayLabel = "Toast Popup",
-            implemented = false
+            implemented = true
         ) {
             @Composable
             override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
-                throw IllegalStateException("Not implemented")
+                ToastPopupScreen(
+                    onClickBack = backToScene,
+                    onClickMenu = { moveToScene(Menu) },
+                )
             }
         }
     }
