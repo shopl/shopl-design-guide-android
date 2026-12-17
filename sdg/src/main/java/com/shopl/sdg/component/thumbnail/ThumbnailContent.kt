@@ -1,6 +1,7 @@
 package com.shopl.sdg.component.thumbnail
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -48,7 +49,12 @@ internal fun ThumbnailContent(
             .padding(marginValues)
             .aspectRatio(1f)
             .clip(SDGCornerRadius.BoxRadius.Radius12)
-            .background(SDGColor.Neutral0),
+            .background(SDGColor.Neutral0)
+            .border(
+                width = 1.dp,
+                color = SDGColor.Neutral150,
+                shape = SDGCornerRadius.BoxRadius.Radius12,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         when (state) {
