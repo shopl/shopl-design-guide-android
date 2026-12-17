@@ -33,7 +33,6 @@ import com.shopl.sdg_resource.R
 
 private typealias ResId = Int
 
-private const val PLAY_BACKGROUND_ALPHA = 0.5f
 private const val PLAY_ROTATION_DEGREES = 90f
 
 /** 읽기 전용과 첨부용 썸네일에서 함께 사용하는 이미지·재시도·빈 상태를 표시합니다. */
@@ -125,7 +124,7 @@ private fun ThumbnailPlayIcon(iconColor: Color) {
     Box(
         modifier = Modifier
             .size(20.dp)
-            .background(color = SDGColor.Neutral700.copy(alpha = PLAY_BACKGROUND_ALPHA), shape = CircleShape),
+            .background(color = SDGColor.SpecialBK_a40, shape = CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         SDGImage(
