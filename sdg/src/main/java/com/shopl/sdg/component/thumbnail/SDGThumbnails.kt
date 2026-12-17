@@ -44,7 +44,6 @@ import com.shopl.sdg_resource.R
 internal const val THUMBNAILS_PER_ROW = 4
 private const val THUMBNAIL_ASPECT_RATIO = 1f
 private const val THUMBNAIL_OVERFLOW_MAX_COUNT = 999
-private const val THUMBNAIL_PLAY_BUTTON_BACKGROUND_ALPHA = 0.5f
 private const val THUMBNAIL_PLAY_BUTTON_ICON_ROTATION_DEGREES = 90f
 
 /**
@@ -202,7 +201,7 @@ private fun BoxScope.SDGThumbnailPlayButton() {
             .align(alignment = Alignment.Center)
             .size(size = SDGSpacing.Spacing20)
             .background(
-                color = SDGColor.Neutral700.copy(alpha = THUMBNAIL_PLAY_BUTTON_BACKGROUND_ALPHA),
+                color = SDGColor.SpecialBK_a40,
                 shape = CircleShape,
             ),
         contentAlignment = Alignment.Center,
