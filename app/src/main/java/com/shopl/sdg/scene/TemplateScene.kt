@@ -6,6 +6,7 @@ import com.shopl.sdg.ui.screen.template.CategoryNaviScreen
 import com.shopl.sdg.ui.screen.template.CenterPopupScreen
 import com.shopl.sdg.ui.screen.template.CheckboxLabelScreen
 import com.shopl.sdg.ui.screen.template.CustomHistoryScreen
+import com.shopl.sdg.ui.screen.template.MultiThumbnailsScreen
 import com.shopl.sdg.ui.screen.template.RichTextInputScreen
 import com.shopl.sdg.ui.screen.template.RichTextToolbarScreen
 import com.shopl.sdg.ui.screen.template.RichTextViewScreen
@@ -464,6 +465,19 @@ internal sealed class TemplateScene(
         @Composable
         override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
             SingleThumbnailsScreen(
+                onClickBack = backToScene,
+                onClickMenu = { moveToScene(Menu) },
+            )
+        }
+    }
+
+    data object MultiThumbnails : TemplateScene(
+        displayLabel = "Multi Thumbnails",
+        implemented = true,
+    ) {
+        @Composable
+        override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
+            MultiThumbnailsScreen(
                 onClickBack = backToScene,
                 onClickMenu = { moveToScene(Menu) },
             )

@@ -102,4 +102,5 @@ internal val templateScenes = persistentListOf(
     TemplateScene.RichTextInput,
     TemplateScene.RadioLabel,
     TemplateScene.SingleThumbnails,
+    TemplateScene.MultiThumbnails,
 )

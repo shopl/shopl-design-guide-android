@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.shopl.sdg.component.thumbnail.SDGThumbnailState
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnail
+import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailItem
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowClearIcon
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowLeftIcon
 import com.shopl.sdg.scene.ComponentScene
@@ -47,14 +48,21 @@ private fun ThumbnailSamples() {
     var lastAction by rememberSaveable { mutableStateOf("사진이나 아이콘을 눌러 보세요.") }
     var retried by rememberSaveable { mutableStateOf(false) }
     val image = rememberThumbnailSampleImage()
-    val photo = SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) { lastAction = "사진 선택" }
-    val video = SDGThumbnailState.Default(imageModel = image) { lastAction = "동영상 선택" }
+    val photo = SDGThumbnailItem(
+        state = SDGThumbnailState.Default(imageModel = image) { lastAction = "사진 선택" },
+        showClearIcon = SDGThumbnailShowClearIcon.False,
+        showLeftIcon = SDGThumbnailShowLeftIcon.False,
+    )
+    val videoState = SDGThumbnailState.Default(imageModel = image, showPlayIcon = true) {
+        lastAction = "동영상 선택"
+    }
     val clear = SDGThumbnailShowClearIcon.True { lastAction = "삭제" }
     val check = SDGThumbnailShowLeftIcon.True(
         iconResId = R.drawable.ic_common_check_s,
         iconColor = SDGColor.Neutral0,
         backgroundColor = SDGColor.Neutral900,
     ) { lastAction = "체크" }
+    val video = SDGThumbnailItem(state = videoState, showClearIcon = clear, showLeftIcon = check)
     val more = SDGThumbnailShowLeftIcon.True(
         iconResId = R.drawable.ic_common_more,
         iconColor = SDGColor.Primary400,
@@ -77,39 +85,27 @@ private fun ThumbnailSamples() {
             typography = SDGTypography.Body2R,
         )
         ThumbnailSampleRow("동영상 · 체크 · 삭제") {
-            SDGThumbnail(state = video, showClearIcon = clear, showLeftIcon = check)
+            SDGThumbnail(item = video)
         }
         ThumbnailSampleRow("사진 · 더보기") {
-            SDGThumbnail(
-                state = photo,
-                showClearIcon = SDGThumbnailShowClearIcon.False,
-                showLeftIcon = more,
-            )
+            SDGThumbnail(item = photo.copy(showLeftIcon = more))
         }
         ThumbnailSampleRow("사진 · 삭제") {
-            SDGThumbnail(
-                state = photo,
-                showClearIcon = clear,
-                showLeftIcon = SDGThumbnailShowLeftIcon.False,
-            )
+            SDGThumbnail(item = photo.copy(showClearIcon = clear))
         }
         ThumbnailSampleRow("동영상 · 재생 색상 변경") {
-            SDGThumbnail(
-                state = video,
+            val yellowVideo = SDGThumbnailItem(
+                state = videoState.copy(playIconColor = SDGColor.YellowY),
                 showClearIcon = SDGThumbnailShowClearIcon.False,
                 showLeftIcon = SDGThumbnailShowLeftIcon.False,
-                playIconColor = SDGColor.YellowY,
             )
+            SDGThumbnail(item = yellowVideo)
         }
         ThumbnailSampleRow(if (retried) "Retry · 다시 불러옴" else "Retry · 다시 시도") {
-            SDGThumbnail(
-                state = if (retried) video else retry,
-                showClearIcon = clear,
-                showLeftIcon = check,
-            )
+            SDGThumbnail(item = if (retried) video else video.copy(state = retry))
         }
         ThumbnailSampleRow("Empty") {
-            SDGThumbnail(state = SDGThumbnailState.Empty, showClearIcon = clear, showLeftIcon = check)
+            SDGThumbnail(item = photo.copy(state = SDGThumbnailState.Empty))
         }
     }
 }

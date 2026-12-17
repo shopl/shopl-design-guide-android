@@ -43,7 +43,7 @@ private fun ReadOnlyThumbnailSamples() {
     var videoClicks by rememberSaveable { mutableIntStateOf(0) }
     var retried by rememberSaveable { mutableStateOf(false) }
     val image = rememberThumbnailSampleImage()
-    val photo = SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) { photoClicks++ }
+    val photo = SDGThumbnailState.Default(imageModel = image) { photoClicks++ }
 
     Column(
         modifier = Modifier.padding(SDGSpacing.Spacing24),
@@ -54,7 +54,7 @@ private fun ReadOnlyThumbnailSamples() {
         }
         ThumbnailSampleRow("Default · 동영상 선택 ${videoClicks}회") {
             SDGReadOnlyThumbnail(
-                state = SDGThumbnailState.Default(imageModel = image) { videoClicks++ },
+                state = SDGThumbnailState.Default(imageModel = image, showPlayIcon = true) { videoClicks++ },
             )
         }
         ThumbnailSampleRow(if (retried) "Retry · 다시 불러옴" else "Retry · 다시 시도") {
