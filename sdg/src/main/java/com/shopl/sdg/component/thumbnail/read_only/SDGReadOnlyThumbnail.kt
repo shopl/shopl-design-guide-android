@@ -14,7 +14,7 @@ import com.shopl.sdg.component.thumbnail.read_only.preview.SDGReadOnlyThumbnailP
 import com.shopl.sdg.component.thumbnail.read_only.preview.SDGReadOnlyThumbnailPreviewParameterProvider
 
 /**
- * SDG - Component - Read Only Thumbnail
+ * SDG - Component - Readonly Thumbnail
  *
  * 사진·동영상을 보여주는 화면에 배치하여 사용하는, 이미지만 표시하는 정사각형 형태의 썸네일 컴포넌트
  *

@@ -566,7 +566,7 @@ internal sealed class ComponentScene(
     }
 
     data object ReadOnlyThumbnail : ComponentScene(
-        displayLabel = "Read Only Thumbnail",
+        displayLabel = "Readonly Thumbnail",
         implemented = true,
     ) {
         @Composable
