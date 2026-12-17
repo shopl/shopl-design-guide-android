@@ -47,8 +47,8 @@ private fun ThumbnailSamples() {
     var lastAction by rememberSaveable { mutableStateOf("사진이나 아이콘을 눌러 보세요.") }
     var retried by rememberSaveable { mutableStateOf(false) }
     val image = rememberThumbnailSampleImage()
-    val photo = SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) { lastAction = "사진 선택" }
-    val video = SDGThumbnailState.Default(imageModel = image) { lastAction = "동영상 선택" }
+    val photo = SDGThumbnailState.Default(imageModel = image) { lastAction = "사진 선택" }
+    val video = SDGThumbnailState.Default(imageModel = image, showPlayIcon = true) { lastAction = "동영상 선택" }
     val clear = SDGThumbnailShowClearIcon.True { lastAction = "삭제" }
     val check = SDGThumbnailShowLeftIcon.True(
         iconResId = R.drawable.ic_common_check_s,
@@ -95,10 +95,9 @@ private fun ThumbnailSamples() {
         }
         ThumbnailSampleRow("동영상 · 재생 색상 변경") {
             SDGThumbnail(
-                state = video,
+                state = video.copy(playIconColor = SDGColor.YellowY),
                 showClearIcon = SDGThumbnailShowClearIcon.False,
                 showLeftIcon = SDGThumbnailShowLeftIcon.False,
-                playIconColor = SDGColor.YellowY,
             )
         }
         ThumbnailSampleRow(if (retried) "Retry · 다시 불러옴" else "Retry · 다시 시도") {

@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.tooling.preview.Preview
@@ -26,7 +25,6 @@ import com.shopl.sdg.component.thumbnail.ThumbnailContent
 import com.shopl.sdg.component.thumbnail.thumbnail.preview.SDGThumbnailPreviewParameter
 import com.shopl.sdg.component.thumbnail.thumbnail.preview.SDGThumbnailPreviewParameterProvider
 import com.shopl.sdg_common.ext.clickable
-import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_common.foundation.SDGCornerRadius
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import com.shopl.sdg_common.ui.components.SDGImage
@@ -41,7 +39,6 @@ import com.shopl.sdg_resource.R
  * @param state 이미지 표시 상태와 선택 또는 재시도 동작
  * @param showClearIcon 기본 상태에서 우측 상단 삭제 버튼 표시 여부와 클릭 동작
  * @param showLeftIcon 기본 상태에서 좌측 상단 버튼 표시 여부와 아이콘, 배경 색상 및 클릭 동작
- * @param playIconColor 재생 아이콘 색상
  * @param marginValues 컴포넌트 외부 여백
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31388-1036&m=dev">Figma</a>
  */
@@ -50,12 +47,10 @@ fun SDGThumbnail(
     state: SDGThumbnailState,
     showClearIcon: SDGThumbnailShowClearIcon,
     showLeftIcon: SDGThumbnailShowLeftIcon,
-    playIconColor: Color = SDGColor.Neutral0,
     marginValues: PaddingValues = PaddingValues(),
 ) {
     ThumbnailContent(
         state = state,
-        playIconColor = playIconColor,
         marginValues = marginValues,
     ) {
         if (showLeftIcon is SDGThumbnailShowLeftIcon.True) {
@@ -118,7 +113,6 @@ private fun PreviewSDGThumbnail(
             state = parameter.state,
             showClearIcon = parameter.showClearIcon,
             showLeftIcon = parameter.showLeftIcon,
-            playIconColor = parameter.playIconColor,
         )
     }
 }

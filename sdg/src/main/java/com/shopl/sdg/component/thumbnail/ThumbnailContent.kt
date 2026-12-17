@@ -41,7 +41,6 @@ private const val PLAY_ROTATION_DEGREES = 90f
 internal fun ThumbnailContent(
     state: SDGThumbnailState,
     marginValues: PaddingValues,
-    playIconColor: Color = SDGColor.Neutral0,
     actions: @Composable BoxScope.() -> Unit = {},
 ) {
     Box(
@@ -60,7 +59,7 @@ internal fun ThumbnailContent(
         when (state) {
             is SDGThumbnailState.Default -> ThumbnailImage(state = state) {
                 if (state.showPlayIcon) {
-                    ThumbnailPlayIcon(iconColor = playIconColor)
+                    ThumbnailPlayIcon(iconColor = state.playIconColor)
                 }
                 actions()
             }

@@ -15,15 +15,15 @@ internal class SDGReadOnlyThumbnailPreviewParameterProvider :
     )
 
     private fun 기본_사진() = SDGReadOnlyThumbnailPreviewParameter(
-        state = SDGThumbnailState.Default(
-            imageModel = R.drawable.empty_detail_payment,
-            showPlayIcon = false,
-            onClick = {},
-        ),
+        state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
     )
 
     private fun 기본_동영상() = SDGReadOnlyThumbnailPreviewParameter(
-        state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
+        state = SDGThumbnailState.Default(
+            imageModel = R.drawable.empty_detail_payment,
+            showPlayIcon = true,
+            onClick = {},
+        ),
     )
 
     private fun 재시도() = SDGReadOnlyThumbnailPreviewParameter(

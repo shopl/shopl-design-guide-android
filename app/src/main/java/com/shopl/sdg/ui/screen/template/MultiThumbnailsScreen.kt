@@ -59,12 +59,12 @@ private fun MultiThumbnailsSamples() {
     var lastAction by rememberSaveable { mutableStateOf("사진이나 아이콘을 눌러 보세요.") }
     val image = rememberThumbnailSampleImage()
     val photo = SDGMultiThumbnailItem(
-        state = SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) { lastAction = "사진 선택" },
+        state = SDGThumbnailState.Default(imageModel = image) { lastAction = "사진 선택" },
         showClearIcon = SDGThumbnailShowClearIcon.False,
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
     )
     val video = photo.copy(
-        state = SDGThumbnailState.Default(imageModel = image) { lastAction = "동영상 선택" },
+        state = SDGThumbnailState.Default(imageModel = image, showPlayIcon = true) { lastAction = "동영상 선택" },
     )
     val check = SDGThumbnailShowLeftIcon.True(
         iconResId = R.drawable.ic_common_check_s,

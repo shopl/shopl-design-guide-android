@@ -8,11 +8,8 @@ import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_resource.R
 
 internal class SDGThumbnailPreviewParameterProvider : PreviewParameterProvider<SDGThumbnailPreviewParameter> {
-    private val photo = SDGThumbnailState.Default(
-        imageModel = R.drawable.empty_detail_payment,
-        showPlayIcon = false,
-        onClick = {},
-    )
+    private val photo = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {})
+    private val video = photo.copy(showPlayIcon = true)
 
     override val values = sequenceOf(
         동영상_기본(),
@@ -25,12 +22,12 @@ internal class SDGThumbnailPreviewParameterProvider : PreviewParameterProvider<S
         비어_있음(),
     )
 
-    private fun 동영상_기본() = SDGThumbnailPreviewParameter()
+    private fun 동영상_기본() = SDGThumbnailPreviewParameter(state = video)
 
     private fun 동영상_재생_아이콘_색상_변경() = SDGThumbnailPreviewParameter(
+        state = video.copy(playIconColor = SDGColor.YellowY),
         showClearIcon = SDGThumbnailShowClearIcon.False,
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
-        playIconColor = SDGColor.YellowY,
     )
 
     private fun 사진_더보기() = SDGThumbnailPreviewParameter(

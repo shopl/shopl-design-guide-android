@@ -9,8 +9,8 @@ import kotlinx.collections.immutable.toPersistentList
 internal class SDGSingleThumbnailsPreviewParameterProvider :
     PreviewParameterProvider<SDGSingleThumbnailsPreviewParameter> {
 
-    private val video = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {})
-    private val photo = video.copy(showPlayIcon = false)
+    private val photo = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {})
+    private val video = photo.copy(showPlayIcon = true)
 
     override val values = sequenceOf(
         사진_한_개(),

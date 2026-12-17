@@ -48,12 +48,12 @@ private fun SingleThumbnailsSamples() {
     val image = rememberThumbnailSampleImage()
     val onAction: (String) -> Unit = { lastAction = it }
     val photo: (Int) -> SDGThumbnailState = { index ->
-        SDGThumbnailState.Default(imageModel = image, showPlayIcon = false) {
+        SDGThumbnailState.Default(imageModel = image) {
             lastAction = "${index + 1}번째 사진 선택"
         }
     }
     val video: (Int) -> SDGThumbnailState = { index ->
-        SDGThumbnailState.Default(imageModel = image) {
+        SDGThumbnailState.Default(imageModel = image, showPlayIcon = true) {
             lastAction = "${index + 1}번째 동영상 선택"
         }
     }

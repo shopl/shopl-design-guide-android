@@ -62,7 +62,6 @@ private fun MultiThumbnailRow(
                         state = thumbnail.state,
                         showClearIcon = thumbnail.showClearIcon,
                         showLeftIcon = thumbnail.showLeftIcon,
-                        playIconColor = thumbnail.playIconColor,
                     )
                 }
             }

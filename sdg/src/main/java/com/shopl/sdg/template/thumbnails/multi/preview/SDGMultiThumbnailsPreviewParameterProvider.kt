@@ -14,16 +14,16 @@ internal class SDGMultiThumbnailsPreviewParameterProvider :
     PreviewParameterProvider<SDGMultiThumbnailsPreviewParameter> {
 
     private val photo = SDGMultiThumbnailItem(
-        state = SDGThumbnailState.Default(
-            imageModel = R.drawable.empty_detail_payment,
-            showPlayIcon = false,
-            onClick = {},
-        ),
+        state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
         showClearIcon = SDGThumbnailShowClearIcon.True(onClick = {}),
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
     )
     private val video = photo.copy(
-        state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
+        state = SDGThumbnailState.Default(
+            imageModel = R.drawable.empty_detail_payment,
+            showPlayIcon = true,
+            onClick = {},
+        ),
         showLeftIcon = SDGThumbnailShowLeftIcon.True(
             iconResId = R.drawable.ic_common_check_s,
             iconColor = SDGColor.Neutral0,
