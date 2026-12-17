@@ -13,10 +13,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.shopl.sdg.component.thumbnail.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailItem
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowClearIcon
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowLeftIcon
 import com.shopl.sdg.scene.TemplateScene
-import com.shopl.sdg.template.thumbnails.multi.SDGMultiThumbnailItem
 import com.shopl.sdg.template.thumbnails.multi.SDGMultiThumbnails
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.screen.component.thumbnail.rememberThumbnailSampleImage
@@ -58,7 +58,7 @@ private fun MultiThumbnailsSamples() {
     var retried by rememberSaveable { mutableStateOf(false) }
     var lastAction by rememberSaveable { mutableStateOf("사진이나 아이콘을 눌러 보세요.") }
     val image = rememberThumbnailSampleImage()
-    val photo = SDGMultiThumbnailItem(
+    val photo = SDGThumbnailItem(
         state = SDGThumbnailState.Default(imageModel = image) { lastAction = "사진 선택" },
         showClearIcon = SDGThumbnailShowClearIcon.False,
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
@@ -82,7 +82,7 @@ private fun MultiThumbnailsSamples() {
     }
     val attachments = ids.map { id ->
         val isVideo = id % 2 == 0
-        SDGMultiThumbnailItem(
+        SDGThumbnailItem(
             state = SDGThumbnailState.Default(imageModel = image, showPlayIcon = isVideo) {
                 lastAction = if (isVideo) "동영상 $id 선택" else "사진 $id 선택"
             },
@@ -135,7 +135,7 @@ private fun MultiThumbnailsSamples() {
 @Composable
 private fun MultiThumbnailsSample(
     label: String,
-    thumbnails: PersistentList<SDGMultiThumbnailItem>,
+    thumbnails: PersistentList<SDGThumbnailItem>,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(SDGSpacing.Spacing8)) {
         SDGText(

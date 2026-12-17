@@ -20,7 +20,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.roundToIntRect
-import com.shopl.sdg.component.thumbnail.SDGThumbnailState
 import com.shopl.sdg.component.thumbnail.ThumbnailContent
 import com.shopl.sdg.component.thumbnail.thumbnail.preview.SDGThumbnailPreviewParameter
 import com.shopl.sdg.component.thumbnail.thumbnail.preview.SDGThumbnailPreviewParameterProvider
@@ -36,28 +35,24 @@ import com.shopl.sdg_resource.R
  * 사진·동영상 첨부 영역에 배치하여 사용하는, 삭제·좌측 아이콘을 포함한 정사각형 형태의 썸네일 컴포넌트
  *
  * @version 2.5.67
- * @param state 이미지 표시 상태와 선택 또는 재시도 동작
- * @param showClearIcon 기본 상태에서 우측 상단 삭제 버튼 표시 여부와 클릭 동작
- * @param showLeftIcon 기본 상태에서 좌측 상단 버튼 표시 여부와 아이콘, 배경 색상 및 클릭 동작
+ * @param item 첨부할 사진·동영상의 표시 상태와 삭제·좌측 버튼 설정
  * @param marginValues 컴포넌트 외부 여백
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31388-1036&m=dev">Figma</a>
  */
 @Composable
 fun SDGThumbnail(
-    state: SDGThumbnailState,
-    showClearIcon: SDGThumbnailShowClearIcon,
-    showLeftIcon: SDGThumbnailShowLeftIcon,
+    item: SDGThumbnailItem,
     marginValues: PaddingValues = PaddingValues(),
 ) {
     ThumbnailContent(
-        state = state,
+        state = item.state,
         marginValues = marginValues,
     ) {
-        if (showLeftIcon is SDGThumbnailShowLeftIcon.True) {
-            ThumbnailLeftIcon(icon = showLeftIcon)
+        if (item.showLeftIcon is SDGThumbnailShowLeftIcon.True) {
+            ThumbnailLeftIcon(icon = item.showLeftIcon)
         }
-        if (showClearIcon is SDGThumbnailShowClearIcon.True) {
-            ThumbnailClearIcon(onClick = showClearIcon.onClick)
+        if (item.showClearIcon is SDGThumbnailShowClearIcon.True) {
+            ThumbnailClearIcon(onClick = item.showClearIcon.onClick)
         }
     }
 }
@@ -109,10 +104,6 @@ private fun PreviewSDGThumbnail(
     parameter: SDGThumbnailPreviewParameter,
 ) {
     Box(modifier = Modifier.size(70.dp)) {
-        SDGThumbnail(
-            state = parameter.state,
-            showClearIcon = parameter.showClearIcon,
-            showLeftIcon = parameter.showLeftIcon,
-        )
+        SDGThumbnail(item = parameter.item)
     }
 }

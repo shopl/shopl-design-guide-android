@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnail
+import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailItem
 import com.shopl.sdg.template.thumbnails.multi.preview.SDGMultiThumbnailsPreviewParameter
 import com.shopl.sdg.template.thumbnails.multi.preview.SDGMultiThumbnailsPreviewParameterProvider
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
@@ -31,7 +32,7 @@ private const val THUMBNAILS_PER_ROW = 4
  */
 @Composable
 fun SDGMultiThumbnails(
-    thumbnails: PersistentList<SDGMultiThumbnailItem>,
+    thumbnails: PersistentList<SDGThumbnailItem>,
     marginValues: PaddingValues = PaddingValues(),
 ) {
     Column(
@@ -48,7 +49,7 @@ fun SDGMultiThumbnails(
 
 @Composable
 private fun MultiThumbnailRow(
-    thumbnails: PersistentList<SDGMultiThumbnailItem>,
+    thumbnails: PersistentList<SDGThumbnailItem>,
     rowStart: Int,
 ) {
     Row(
@@ -58,11 +59,7 @@ private fun MultiThumbnailRow(
         repeat(THUMBNAILS_PER_ROW) { column ->
             Box(modifier = Modifier.weight(1f)) {
                 thumbnails.getOrNull(rowStart + column)?.let { thumbnail ->
-                    SDGThumbnail(
-                        state = thumbnail.state,
-                        showClearIcon = thumbnail.showClearIcon,
-                        showLeftIcon = thumbnail.showLeftIcon,
-                    )
+                    SDGThumbnail(item = thumbnail)
                 }
             }
         }

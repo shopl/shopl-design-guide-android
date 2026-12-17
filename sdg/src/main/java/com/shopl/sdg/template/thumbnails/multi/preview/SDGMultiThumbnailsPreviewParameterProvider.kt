@@ -2,9 +2,9 @@ package com.shopl.sdg.template.thumbnails.multi.preview
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import com.shopl.sdg.component.thumbnail.SDGThumbnailState
+import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailItem
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowClearIcon
 import com.shopl.sdg.component.thumbnail.thumbnail.SDGThumbnailShowLeftIcon
-import com.shopl.sdg.template.thumbnails.multi.SDGMultiThumbnailItem
 import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_resource.R
 import kotlinx.collections.immutable.persistentListOf
@@ -13,7 +13,7 @@ import kotlinx.collections.immutable.toPersistentList
 internal class SDGMultiThumbnailsPreviewParameterProvider :
     PreviewParameterProvider<SDGMultiThumbnailsPreviewParameter> {
 
-    private val photo = SDGMultiThumbnailItem(
+    private val photo = SDGThumbnailItem(
         state = SDGThumbnailState.Default(imageModel = R.drawable.empty_detail_payment, onClick = {}),
         showClearIcon = SDGThumbnailShowClearIcon.True(onClick = {}),
         showLeftIcon = SDGThumbnailShowLeftIcon.False,
