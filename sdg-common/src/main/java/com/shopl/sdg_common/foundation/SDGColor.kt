@@ -248,6 +248,67 @@ object SDGColor {
     @Stable
     val SpecialWH_a80 = Color(0xCCFFFFFF)
 
+    /** Special Color - Palette **/
+    @Stable
+    val SpecialPalette01 = Color(0xFFE78EA0)
+
+    @Stable
+    val SpecialPalette02 = Color(0xFFC5ACAC)
+
+    @Stable
+    val SpecialPalette03 = Color(0xFF3299FE)
+
+    @Stable
+    val SpecialPalette04 = Color(0xFF3854D0)
+
+    @Stable
+    val SpecialPalette05 = Color(0xFF436B91)
+
+    @Stable
+    val SpecialPalette06 = Color(0xFFF9B437)
+
+    @Stable
+    val SpecialPalette07 = Color(0xFFFFD4AB)
+
+    @Stable
+    val SpecialPalette08 = Color(0xFFBFBBA5)
+
+    @Stable
+    val SpecialPalette09 = Color(0xFFC6CED9)
+
+    @Stable
+    val SpecialPalette10 = Color(0xFFC7D9DB)
+
+    @Stable
+    val SpecialPalette11 = Color(0xFF9A8264)
+
+    @Stable
+    val SpecialPalette12 = Color(0xFFAAA8A1)
+
+    @Stable
+    val SpecialPalette13 = Color(0xFF6CC9D2)
+
+    @Stable
+    val SpecialPalette14 = Color(0xFF83A3C6)
+
+    @Stable
+    val SpecialPalette15 = Color(0xFF7960D1)
+
+    @Stable
+    val SpecialPalette16 = Color(0xFF256371)
+
+    @Stable
+    val SpecialPalette17 = Color(0xFF489C6D)
+
+    @Stable
+    val SpecialPalette18 = Color(0xFFA7BB59)
+
+    @Stable
+    val SpecialPalette19 = Color(0xFFCB7BE5)
+
+    @Stable
+    val SpecialPalette20 = Color(0xFF862A5B)
+
     /** ETC **/
     @Stable
     val ShimmerColorShades = listOf(
