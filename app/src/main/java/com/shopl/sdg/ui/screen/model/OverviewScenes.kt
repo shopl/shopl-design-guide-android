@@ -77,7 +77,7 @@ internal val templateScenes = persistentListOf(
     TemplateScene.FoundationList.UserList,
     TemplateScene.FoundationList.WorkplaceList,
     TemplateScene.FoundationList.GroupAndPositionList,
-    TemplateScene.History,
+    TemplateScene.BasicHistory,
     TemplateScene.CustomHistory,
     TemplateScene.HistoryMini,
     TemplateScene.ListHeader,
