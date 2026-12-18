@@ -22,12 +22,14 @@ import com.shopl.sdg.component.button.ghost.SDGGhostButton
 import com.shopl.sdg.component.button.ghost.SDGGhostButtonSize
 import com.shopl.sdg.scene.TemplateScene
 import com.shopl.sdg.template.popup.toast.SDGToast
+import com.shopl.sdg.ui.base.SDGSampleBaseGuideLinesContent
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.theme.ShoplDesignGuideTheme
 import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import com.shopl.sdg_common.foundation.typography.SDGTypography
 import com.shopl.sdg_common.ui.components.SDGText
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.delay
 
 // 노출 시간은 디자인에 정의되지 않아 샘플 확인용으로만 지정한다.
@@ -76,6 +78,15 @@ internal fun ToastPopupScreen(
                         visibleSample = sample
                         showRequestCount++
                     },
+                )
+            },
+            usageGuideLinesContent = {
+                SDGSampleBaseGuideLinesContent(
+                    guideLineDescriptions = persistentListOf(
+                        "위치 가이드: 화면 하단에서 20px 위, 좌우 28px 여백을 두고 화면 너비에 맞춰 배치합니다.",
+                        "문구 가이드: 줄임 없이 전체 문구를 보여주며, 길어지면 줄바꿈하고 Height가 늘어납니다.",
+                        "아이콘 가이드: 결과를 강조할 때는 아이콘을 함께 보여주고, 단순 안내는 Show Icon을 끄고 텍스트만 사용합니다.",
+                    ),
                 )
             },
         )
