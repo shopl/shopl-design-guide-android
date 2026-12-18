@@ -21,11 +21,11 @@ sealed interface SDGBasicHistoryShowUserInfo {
         val background: Boolean = true,
         @param:DrawableRes val iconResId: Int? = null,
         val iconColor: Color? = null,
-    ) : SDGBasicHistoryShowUserInfo
-
-    sealed class Type(internal val avatarSize: SDGAvatarSize) {
-        data class Basic(val subData: String) : Type(SDGAvatarSize.S)
-        data object Simple : Type(SDGAvatarSize.XS)
+    ) : SDGBasicHistoryShowUserInfo {
+        sealed class Type(internal val avatarSize: SDGAvatarSize) {
+            data class Basic(val subData: String) : Type(SDGAvatarSize.S)
+            data object Simple : Type(SDGAvatarSize.XS)
+        }
     }
 
     data object False : SDGBasicHistoryShowUserInfo

@@ -171,7 +171,7 @@ private fun HistoryUserInfo(userInfo: SDGBasicHistoryShowUserInfo.True) {
                 textColor = SDGColor.Neutral700,
                 singleLine = true,
             )
-            if (userInfo.type is SDGBasicHistoryShowUserInfo.Type.Basic) {
+            if (userInfo.type is SDGBasicHistoryShowUserInfo.True.Type.Basic) {
                 HistoryText(
                     text = userInfo.type.subData,
                     typography = SDGTypography.Body3R,

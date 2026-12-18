@@ -76,7 +76,7 @@ private fun BasicHistorySamples() {
                 showMainText = SDGBasicHistoryShowMainText.True("근무 시간 변경이 승인되었습니다."),
                 showStatus = SDGBasicHistoryShowStatus.True("승인 완료", labelColor = SDGColor.GreenG),
                 showUserInfo = SDGBasicHistoryShowUserInfo.True(
-                    type = SDGBasicHistoryShowUserInfo.Type.Basic(
+                    type = SDGBasicHistoryShowUserInfo.True.Type.Basic(
                         subData = if (longText) {
                             "서울 본사 > 국내 사업본부 > 수도권 영업지원팀 > 강남 제1지점 고객지원센터"
                         } else {
@@ -101,7 +101,7 @@ private fun BasicHistorySamples() {
             body = SDGBasicHistoryBody.Basic(
                 showMainText = SDGBasicHistoryShowMainText.True("근무 시간 변경을 요청했습니다."),
                 showUserInfo = SDGBasicHistoryShowUserInfo.True(
-                    type = SDGBasicHistoryShowUserInfo.Type.Simple,
+                    type = SDGBasicHistoryShowUserInfo.True.Type.Simple,
                     userName = if (longText) "박민수 (Minsu Park, Seoul Metropolitan Sales Operations)" else "박민수",
                     background = background,
                 ),

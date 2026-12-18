@@ -32,7 +32,7 @@ internal class SDGBasicHistoryPreviewParameterProvider : PreviewParameterProvide
             showMainText = SDGBasicHistoryShowMainText.True("Main Text"),
             showStatus = SDGBasicHistoryShowStatus.True("Status"),
             showUserInfo = SDGBasicHistoryShowUserInfo.True(
-                type = SDGBasicHistoryShowUserInfo.Type.Basic(subData = "Sub Data"),
+                type = SDGBasicHistoryShowUserInfo.True.Type.Basic(subData = "Sub Data"),
                 userName = "User Name",
                 iconResId = R.drawable.admin_badge,
             ),
@@ -55,7 +55,7 @@ internal class SDGBasicHistoryPreviewParameterProvider : PreviewParameterProvide
         header = SDGBasicHistoryHeader.OnlyText("담당자 변경", textColor = SDGColor.Primary300),
         body = SDGBasicHistoryBody.Basic(
             showUserInfo = SDGBasicHistoryShowUserInfo.True(
-                type = SDGBasicHistoryShowUserInfo.Type.Basic(
+                type = SDGBasicHistoryShowUserInfo.True.Type.Basic(
                     subData = "서울 본사 > 국내 사업본부 > 수도권 영업지원팀 > 강남 제1지점",
                 ),
                 userName = "이름이 긴 사용자 홍길동 (Hong Gildong, Sales Operations)",
@@ -69,7 +69,7 @@ internal class SDGBasicHistoryPreviewParameterProvider : PreviewParameterProvide
         header = SDGBasicHistoryHeader.OnlyText("확인 완료"),
         body = SDGBasicHistoryBody.Basic(
             showUserInfo = SDGBasicHistoryShowUserInfo.True(
-                type = SDGBasicHistoryShowUserInfo.Type.Simple,
+                type = SDGBasicHistoryShowUserInfo.True.Type.Simple,
                 userName = "김민수",
                 background = background,
                 iconResId = R.drawable.admin_badge,
