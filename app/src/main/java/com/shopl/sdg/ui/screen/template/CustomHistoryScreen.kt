@@ -113,7 +113,7 @@ private fun CustomHistoryContent() {
         )
 
         SDGCustomHistory(
-            position = SDGCustomHistoryPosition.LAST,
+            position = SDGCustomHistoryPosition.BOTTOM,
             dotColor = SDGColor.Primary300,
             header = {
                 SampleHistoryHeader(

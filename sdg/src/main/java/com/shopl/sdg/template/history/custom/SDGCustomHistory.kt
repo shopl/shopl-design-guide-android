@@ -37,7 +37,11 @@ import com.shopl.sdg_common.ui.components.SDGText
  *
  * Dot과 Line 타임라인을 기반으로 다양한 이력과 진행 흐름을 커스텀 구성하는 템플릿
  *
- * @version 2.3.46
+ * @version 2.5.68
+ * @param position 전체 이력에서 이 항목의 위치
+ * @param dotColor 타임라인의 점 색상
+ * @param header 직접 구성하는 헤더
+ * @param body 직접 구성하는 본문. null이면 헤더만 표시합니다.
  *
  * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=22986-3555&m=dev">Figma</a>
  */
