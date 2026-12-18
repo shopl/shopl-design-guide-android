@@ -28,6 +28,7 @@ import com.shopl.sdg_common.foundation.SDGCornerRadius
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toPersistentList
 
 /**
  * SDG Sample App - Foundation - Color
@@ -231,7 +232,36 @@ private fun SpecialColorContent() {
         SDGColor.SpecialWH_a40.toColorUiModel(displayLabel = "WH-40"),
         SDGColor.SpecialWH_a80.toColorUiModel(displayLabel = "WH-80"),
     )
+    val paletteColors = remember {
+        listOf(
+            SDGColor.SpecialPalette01,
+            SDGColor.SpecialPalette02,
+            SDGColor.SpecialPalette03,
+            SDGColor.SpecialPalette04,
+            SDGColor.SpecialPalette05,
+            SDGColor.SpecialPalette06,
+            SDGColor.SpecialPalette07,
+            SDGColor.SpecialPalette08,
+            SDGColor.SpecialPalette09,
+            SDGColor.SpecialPalette10,
+            SDGColor.SpecialPalette11,
+            SDGColor.SpecialPalette12,
+            SDGColor.SpecialPalette13,
+            SDGColor.SpecialPalette14,
+            SDGColor.SpecialPalette15,
+            SDGColor.SpecialPalette16,
+            SDGColor.SpecialPalette17,
+            SDGColor.SpecialPalette18,
+            SDGColor.SpecialPalette19,
+            SDGColor.SpecialPalette20,
+        ).mapIndexed { index, color ->
+            color.toColorUiModel(displayLabel = (index + 1).toString().padStart(2, '0'))
+        }.toPersistentList()
+    }
+
     specialColors.ColorsContent()
+    // TODO(resource-owner): "Palette" 전용 문자열 키가 등록되면 아래 색상 그룹의 title에 연결합니다.
+    paletteColors.ColorsContent()
 }
 
 @Preview
