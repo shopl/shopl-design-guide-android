@@ -1,21 +1,16 @@
 package com.shopl.sdg.template.history
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.shopl.sdg.template.history.basic.SDGBasicHistory
@@ -23,7 +18,6 @@ import com.shopl.sdg.template.history.basic.SDGBasicHistoryBody
 import com.shopl.sdg.template.history.basic.SDGBasicHistoryHeader
 import com.shopl.sdg.template.history.basic.SDGBasicHistoryPosition
 import com.shopl.sdg.template.profile.SDGProfileSecond
-import com.shopl.sdg_common.enums.DisplayType
 import com.shopl.sdg_common.foundation.SDGColor
 import com.shopl.sdg_common.foundation.SDGCornerRadius
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing
@@ -120,6 +114,7 @@ private fun HistoryTitle(text: String, textColor: Color) {
     )
 }
 
+@Deprecated("이력 목록의 상단 여백과 둥근 모서리는 상위 레이아웃에서 설정하세요.")
 @Composable
 fun SDGHistoryTop(
     modifier: Modifier = Modifier
@@ -135,6 +130,7 @@ fun SDGHistoryTop(
     )
 }
 
+@Deprecated("이력 목록의 하단 여백과 둥근 모서리는 상위 레이아웃에서 설정하세요.")
 @Composable
 fun SDGHistoryBottom(
     modifier: Modifier = Modifier
@@ -148,183 +144,4 @@ fun SDGHistoryBottom(
                 shape = RoundedCornerShape(bottomStart = 20.dp, bottomEnd = 20.dp)
             )
     )
-}
-
-@Preview
-@Suppress("DEPRECATION")
-@Composable
-private fun PrevHistoryHeader() {
-    Surface() {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(10.dp)
-        ) {
-            SDGHistoryHeader01(
-                roleType = "2",
-                userRegImg = null,
-                userName = "Gren",
-                groupName = "Android",
-                date = "2023.02.10(금) 11:00",
-                history = "초대 완료",
-                textColor = SDGColor.Neutral700,
-                backgroundColor = SDGColor.Neutral50,
-                historyPosition = HistoryPosition.FIRST,
-                onClickAvatar = {}
-            )
-            SDGHistoryHeader01(
-                roleType = "2",
-                userRegImg = null,
-                userName = "Gren",
-                groupName = "Android",
-                date = "2023.02.10(금) 11:00",
-                history = "초대 완료",
-                textColor = SDGColor.Neutral700,
-                backgroundColor = SDGColor.Neutral50,
-                historyPosition = HistoryPosition.MIDDLE,
-                onClickAvatar = {}
-            )
-            SDGHistoryHeader01(
-                roleType = "2",
-                userRegImg = null,
-                userName = "Gren",
-                groupName = "Android",
-                date = "2023.02.10(금) 11:00",
-                history = "초대 완료",
-                textColor = SDGColor.Neutral700,
-                backgroundColor = SDGColor.Neutral50,
-                historyPosition = HistoryPosition.LAST,
-                onClickAvatar = {}
-            )
-            SDGHistoryHeader01(
-                roleType = "2",
-                userRegImg = null,
-                userName = "Gren",
-                groupName = "Android",
-                date = "2023.02.10(금) 11:00",
-                history = "초대 완료",
-                textColor = SDGColor.Neutral700,
-                backgroundColor = SDGColor.Neutral50,
-                historyPosition = HistoryPosition.SOLO,
-                onClickAvatar = {}
-            )
-            Spacer(modifier = Modifier.height(10.dp))
-        }
-    }
-}
-
-@Preview
-@Suppress("DEPRECATION")
-@Composable
-private fun PrevHistory() {
-    Surface() {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(10.dp)
-        ) {
-            SDGHistoryHeader(
-                date = "11:00",
-                title = "기본 근무 일정 변경에 의해 스케줄 변경됨",
-                titleColor = SDGColor.Neutral700,
-                historyPosition = HistoryPosition.SOLO,
-                body = {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .background(
-                                color = SDGColor.Neutral50,
-                                shape = RoundedCornerShape(12.dp)
-                            )
-                            .padding(
-                                vertical = 10.dp,
-                                horizontal = 12.dp
-                            ),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                        SDGProfileSecond(
-                            roleType = "2",
-                            userRegImg = null,
-                            userName = "Gren",
-                            groupName = "Android",
-                            backgroundColor = SDGColor.Transparent,
-                            profileType = DisplayType.NORMAL,
-                        )
-                    }
-                },
-            )
-        }
-    }
 }
