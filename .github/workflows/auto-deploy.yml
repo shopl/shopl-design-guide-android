@@ -144,7 +144,6 @@ jobs:
                   *) continue ;;
                 esac
                 "$HASH_CMD" "$dest" | cut -d ' ' -f1 > "${dest}.${SUFFIX}"
-                "$HASH_CMD" "$dest_asc" | cut -d ' ' -f1 > "${dest_asc}.${SUFFIX}"
               fi
             done
           }
