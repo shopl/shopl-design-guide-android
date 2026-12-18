@@ -56,7 +56,7 @@ internal class SDGCustomHistoryPreviewParameterProvider :
     )
 
     private fun 마지막_이력() = SDGCustomHistoryPreviewParams(
-        position = SDGCustomHistoryPosition.LAST,
+        position = SDGCustomHistoryPosition.BOTTOM,
         header = "검토가 완료되었습니다",
         body = null,
         headerModifier = HeaderBackgroundModifier,
