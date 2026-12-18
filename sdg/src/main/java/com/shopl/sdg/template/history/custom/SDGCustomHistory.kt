@@ -6,14 +6,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,6 +19,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
+import com.shopl.sdg.template.history.HistoryTimeline
+import com.shopl.sdg.template.history.TimelineLine
+import com.shopl.sdg.template.history.TimelineWidth
 import com.shopl.sdg.template.history.custom.preview.SDGCustomHistoryPreviewParameterProvider
 import com.shopl.sdg.template.history.custom.preview.SDGCustomHistoryPreviewParams
 import com.shopl.sdg_common.foundation.SDGColor
@@ -29,7 +29,6 @@ import com.shopl.sdg_common.foundation.spacing.SDGSpacing.Spacing12
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing.Spacing16
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing.Spacing18
 import com.shopl.sdg_common.foundation.spacing.SDGSpacing.Spacing20
-import com.shopl.sdg_common.foundation.spacing.SDGSpacing.Spacing4
 import com.shopl.sdg_common.foundation.typography.SDGTypography
 import com.shopl.sdg_common.ui.components.SDGText
 
@@ -54,7 +53,7 @@ fun SDGCustomHistory(
             modifier = Modifier.height(IntrinsicSize.Min),
             horizontalArrangement = spacedBy(Spacing16),
         ) {
-            HistoryTimeLine(
+            HistoryTimeline(
                 modifier = Modifier
                     .width(TimelineWidth)
                     .fillMaxHeight(),
@@ -100,47 +99,6 @@ fun SDGCustomHistory(
 }
 
 @Composable
-private fun HistoryTimeLine(
-    showTopLine: Boolean,
-    showBottomLine: Boolean,
-    dotColor: Color,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        TimelineLine(
-            visible = showTopLine,
-            modifier = Modifier.height(TopLineHeight),
-        )
-        Spacer(modifier = Modifier.height(Spacing4))
-        Box(
-            modifier = Modifier
-                .size(DotSize)
-                .background(dotColor, CircleShape),
-        )
-        Spacer(modifier = Modifier.height(Spacing4))
-        TimelineLine(
-            visible = showBottomLine,
-            modifier = Modifier.weight(1f),
-        )
-    }
-}
-
-@Composable
-private fun TimelineLine(
-    visible: Boolean,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier
-            .width(LineWidth)
-            .then(if (visible) Modifier.background(SDGColor.Neutral200) else Modifier),
-    )
-}
-
-@Composable
 private fun HistoryHeader(
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
@@ -161,11 +119,6 @@ private fun HistoryBody(
         body()
     }
 }
-
-private val DotSize = 8.dp
-private val LineWidth = 1.dp
-private val TimelineWidth = 16.dp
-private val TopLineHeight = 20.dp
 
 @Preview(showBackground = true)
 @Composable

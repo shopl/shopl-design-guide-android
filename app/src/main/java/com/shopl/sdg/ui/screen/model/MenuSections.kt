@@ -132,7 +132,7 @@ internal val templateMenuSection = MenuSectionUiModel(
                 TemplateScene.FoundationList.GroupAndPositionList.toMenuUiModel(),
             )
         ),
-        TemplateScene.History.toMenuUiModel(),
+        TemplateScene.BasicHistory.toMenuUiModel(),
         TemplateScene.CustomHistory.toMenuUiModel(),
         TemplateScene.HistoryMini.toMenuUiModel(),
         TemplateScene.ListHeader.toMenuUiModel(),
