@@ -15,7 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.shopl.sdg.scene.TemplateScene
 import com.shopl.sdg.template.popup.mini_list.SDGMiniListPopup
-import com.shopl.sdg.template.popup.mini_list.SDGMiniListPopupBodyItemText
+import com.shopl.sdg.template.popup.mini_list.SDGMiniListPopupItem
+import com.shopl.sdg.template.popup.mini_list.SDGMiniListPopupItemState
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.theme.ShoplDesignGuideTheme
 import com.shopl.sdg_common.foundation.SDGColor
@@ -47,7 +48,7 @@ internal fun MiniListPopupScreen(
 @Composable
 private fun MiniListPopupSamples() {
     var lastAction by rememberSaveable { mutableStateOf("항목을 눌러 보세요.") }
-    val onClick: (SDGMiniListPopupBodyItemText) -> Unit = { lastAction = "'${it.title}' 선택" }
+    val onClick: (SDGMiniListPopupItem) -> Unit = { lastAction = "'${it.title}' 선택" }
 
     Column(
         modifier = Modifier.padding(SDGSpacing.Spacing24),
@@ -61,28 +62,28 @@ private fun MiniListPopupSamples() {
         MiniListPopupSample(
             label = "State: Default / Selected / Delete",
             items = persistentListOf(
-                SDGMiniListPopupBodyItemText.Default("Default"),
-                SDGMiniListPopupBodyItemText.Selected("Selected"),
-                SDGMiniListPopupBodyItemText.Delete("Delete"),
+                SDGMiniListPopupItem("Default"),
+                SDGMiniListPopupItem("Selected", SDGMiniListPopupItemState.Selected),
+                SDGMiniListPopupItem("Delete", SDGMiniListPopupItemState.Delete),
             ),
             onClick = onClick,
         )
         MiniListPopupSample(
             label = "Body 2개",
             items = persistentListOf(
-                SDGMiniListPopupBodyItemText.Default("대표 사진으로 지정"),
-                SDGMiniListPopupBodyItemText.Delete("삭제"),
+                SDGMiniListPopupItem("대표 사진으로 지정"),
+                SDGMiniListPopupItem("삭제", SDGMiniListPopupItemState.Delete),
             ),
             onClick = onClick,
         )
         MiniListPopupSample(
             label = "Body 5개 (최대)",
             items = persistentListOf(
-                SDGMiniListPopupBodyItemText.Selected("Label"),
-                SDGMiniListPopupBodyItemText.Default("Label"),
-                SDGMiniListPopupBodyItemText.Default("Label"),
-                SDGMiniListPopupBodyItemText.Default("Label"),
-                SDGMiniListPopupBodyItemText.Default("Label이 길어지면 최대 2줄까지 표시하고 말줄임 처리합니다."),
+                SDGMiniListPopupItem("Label 1", SDGMiniListPopupItemState.Selected),
+                SDGMiniListPopupItem("Label 2"),
+                SDGMiniListPopupItem("Label 3"),
+                SDGMiniListPopupItem("Label 4"),
+                SDGMiniListPopupItem("Label이 길어지면 최대 2줄까지 표시하고 말줄임 처리합니다."),
             ),
             onClick = onClick,
         )
@@ -92,8 +93,8 @@ private fun MiniListPopupSamples() {
 @Composable
 private fun MiniListPopupSample(
     label: String,
-    items: ImmutableList<SDGMiniListPopupBodyItemText>,
-    onClick: (SDGMiniListPopupBodyItemText) -> Unit,
+    items: ImmutableList<SDGMiniListPopupItem>,
+    onClick: (SDGMiniListPopupItem) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(SDGSpacing.Spacing8)) {
         SDGText(
