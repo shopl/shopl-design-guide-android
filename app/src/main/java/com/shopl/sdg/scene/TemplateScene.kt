@@ -7,6 +7,7 @@ import com.shopl.sdg.ui.screen.template.CategoryNaviScreen
 import com.shopl.sdg.ui.screen.template.CenterPopupScreen
 import com.shopl.sdg.ui.screen.template.CheckboxLabelScreen
 import com.shopl.sdg.ui.screen.template.CustomHistoryScreen
+import com.shopl.sdg.ui.screen.template.MiniListPopupScreen
 import com.shopl.sdg.ui.screen.template.MultiThumbnailsScreen
 import com.shopl.sdg.ui.screen.template.RichTextInputScreen
 import com.shopl.sdg.ui.screen.template.RichTextToolbarScreen
@@ -344,11 +345,14 @@ internal sealed class TemplateScene(
 
         data object MiniListPopup : Popup(
             displayLabel = "Mini List Popup",
-            implemented = false
+            implemented = true
         ) {
             @Composable
             override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
-                throw IllegalStateException("Not implemented")
+                MiniListPopupScreen(
+                    onClickBack = backToScene,
+                    onClickMenu = { moveToScene(Menu) },
+                )
             }
         }
 
