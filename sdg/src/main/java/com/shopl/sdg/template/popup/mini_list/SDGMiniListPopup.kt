@@ -25,11 +25,13 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 /**
- * SDG - Popup - Mini List Popup [2.0.0]
+ * SDG - Popup - Mini List Popup
  *
- * 앱 콘텐츠 앞 특정 위치에 표시되며, 단순 동작 선택을 위한 콘텐츠를 포함하는 모달형 템플릿
+ * 특정 요소(더보기 버튼 등) 가까이에 노출하여, 간단한 동작 중 하나를 선택하는 작은 리스트 형태의 팝업 템플릿
  *
- * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=19220-4063&m=dev">Figma</a>
+ * @version 2.5.70
+ *
+ * @see <a href="https://www.figma.com/design/qWVshatQ9eqoIn4fdEZqWy/SDG?node-id=31843-1808&m=dev">Figma</a>
  */
 @Composable
 fun SDGMiniListPopup(
@@ -89,7 +91,7 @@ private fun PreviewSDGMiniListPopup() {
         SDGMiniListPopup(
             items = persistentListOf(
                 SDGMiniListPopupBodyItemText.Default("수정"),
-                SDGMiniListPopupBodyItemText.Default("복사"),
+                SDGMiniListPopupBodyItemText.Selected("선택된 항목"),
                 SDGMiniListPopupBodyItemText.Delete("삭제"),
             ),
             onClick = {}
