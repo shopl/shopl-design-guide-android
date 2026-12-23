@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -84,11 +83,8 @@ fun SDGToast(
 }
 
 private object SDGToastDefaults {
-    // 디자인 지정색 Special/BK-70(#000000, Opacity 70%)과 같은 이름의 SDGColor 토큰이 없어 내부에 고정한다.
-    // 값이 같은 Neutral900_a70은 다른 의미 계열의 토큰이므로 대체하지 않는다.
-    private const val BACKGROUND_ALPHA = 0.7f
-
-    val BackgroundColor = Color.Black.copy(alpha = BACKGROUND_ALPHA)
+    // 가이드 배경 [Special/BK-70] (#000000, Opacity 70%)
+    val BackgroundColor = SDGColor.SpecialBK_a70
     val IconSize = 20.dp
     val MarginValues = PaddingValues(
         start = SDGSpacing.Spacing28,
