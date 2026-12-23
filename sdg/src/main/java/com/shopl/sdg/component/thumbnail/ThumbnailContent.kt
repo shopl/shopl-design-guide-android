@@ -35,12 +35,16 @@ private typealias ResId = Int
 
 private const val PLAY_ROTATION_DEGREES = 90f
 
-/** 읽기 전용과 첨부용 썸네일에서 함께 사용하는 이미지·재시도·빈 상태를 표시합니다. */
+/**
+ * 읽기 전용과 첨부용 썸네일의 이미지·재시도·빈 상태를 표시합니다.
+ * 기존 이미지 조회에 실패해도 삭제 버튼은 유지하며, 명시적인 Retry 상태에는 재시도만 표시합니다.
+ */
 @Composable
 internal fun ThumbnailContent(
     state: SDGThumbnailState,
     marginValues: PaddingValues,
-    actions: @Composable BoxScope.() -> Unit = {},
+    leftIcon: @Composable BoxScope.() -> Unit = {},
+    clearIcon: @Composable BoxScope.() -> Unit = {},
 ) {
     Box(
         modifier = Modifier
@@ -56,11 +60,14 @@ internal fun ThumbnailContent(
         contentAlignment = Alignment.Center,
     ) {
         when (state) {
-            is SDGThumbnailState.Default -> ThumbnailImage(state = state) {
-                if (state.showPlayIcon) {
-                    ThumbnailPlayIcon(iconColor = state.playIconColor)
+            is SDGThumbnailState.Default -> {
+                ThumbnailImage(state = state) {
+                    if (state.showPlayIcon) {
+                        ThumbnailPlayIcon(iconColor = state.playIconColor)
+                    }
+                    leftIcon()
                 }
-                actions()
+                clearIcon()
             }
             is SDGThumbnailState.Retry -> ThumbnailRetry(onClick = state.onClick)
             SDGThumbnailState.Empty -> SDGImage(

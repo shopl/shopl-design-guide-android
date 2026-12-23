@@ -47,14 +47,17 @@ fun SDGThumbnail(
     ThumbnailContent(
         state = item.state,
         marginValues = marginValues,
-    ) {
-        if (item.showLeftIcon is SDGThumbnailShowLeftIcon.True) {
-            ThumbnailLeftIcon(icon = item.showLeftIcon)
-        }
-        if (item.showClearIcon is SDGThumbnailShowClearIcon.True) {
-            ThumbnailClearIcon(onClick = item.showClearIcon.onClick)
-        }
-    }
+        leftIcon = {
+            if (item.showLeftIcon is SDGThumbnailShowLeftIcon.True) {
+                ThumbnailLeftIcon(icon = item.showLeftIcon)
+            }
+        },
+        clearIcon = {
+            if (item.showClearIcon is SDGThumbnailShowClearIcon.True) {
+                ThumbnailClearIcon(onClick = item.showClearIcon.onClick)
+            }
+        },
+    )
 }
 
 @Composable
