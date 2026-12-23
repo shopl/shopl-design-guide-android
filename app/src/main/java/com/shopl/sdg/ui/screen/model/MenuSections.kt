@@ -95,6 +95,7 @@ internal val componentMenuSection = MenuSectionUiModel(
         ComponentScene.Thumbnails.toMenuUiModel(),
         ComponentScene.TimePicker.toMenuUiModel(),
         ComponentScene.TimeSelectInput.toMenuUiModel(),
+        ComponentScene.Toast.toMenuUiModel(),
         ComponentScene.Toggle.toMenuUiModel(),
         ComponentScene.Tooltip.toMenuUiModel(),
     )
@@ -155,7 +156,6 @@ internal val templateMenuSection = MenuSectionUiModel(
                 TemplateScene.Popup.ListPopup.toMenuUiModel(),
                 TemplateScene.Popup.MiniListPopup.toMenuUiModel(),
                 TemplateScene.Popup.IconPopup.toMenuUiModel(),
-                TemplateScene.Popup.ToastPopup.toMenuUiModel(),
             )
         ),
         MenuUiModel.GroupMenu(

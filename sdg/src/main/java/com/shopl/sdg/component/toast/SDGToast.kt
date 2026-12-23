@@ -1,4 +1,4 @@
-package com.shopl.sdg.template.popup.toast
+package com.shopl.sdg.component.toast
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -27,7 +27,7 @@ import com.shopl.sdg_common.ui.components.SDGText
 import com.shopl.sdg_resource.R
 
 /**
- * SDG - Popup - Toast
+ * SDG - Toast
  *
  * 화면 하단에 잠시 노출하여, 작업 결과나 안내 메시지를 짧게 알려주는 팝업 컴포넌트
  *

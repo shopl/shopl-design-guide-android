@@ -1,4 +1,4 @@
-package com.shopl.sdg.template.popup.toast
+package com.shopl.sdg.component.toast
 
 internal data class SDGToastPreviewParameter(
     val label: String,

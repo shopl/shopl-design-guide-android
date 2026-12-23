@@ -1,4 +1,4 @@
-package com.shopl.sdg.template.popup.toast
+package com.shopl.sdg.component.toast
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 

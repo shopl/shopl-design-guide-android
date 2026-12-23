@@ -1,4 +1,4 @@
-package com.shopl.sdg.ui.screen.template
+package com.shopl.sdg.ui.screen.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,8 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.shopl.sdg.component.button.ghost.SDGGhostButton
 import com.shopl.sdg.component.button.ghost.SDGGhostButtonSize
-import com.shopl.sdg.scene.TemplateScene
-import com.shopl.sdg.template.popup.toast.SDGToast
+import com.shopl.sdg.scene.ComponentScene
+import com.shopl.sdg.component.toast.SDGToast
 import com.shopl.sdg.ui.base.SDGSampleBaseGuideLinesContent
 import com.shopl.sdg.ui.base.SDGSampleBaseScaffold
 import com.shopl.sdg.ui.theme.ShoplDesignGuideTheme
@@ -35,7 +35,7 @@ import kotlinx.coroutines.delay
 // 노출 시간은 디자인에 정의되지 않아 샘플 확인용으로만 지정한다.
 private const val TOAST_DURATION_MILLIS = 2000L
 
-private enum class ToastPopupSample(
+private enum class ToastSample(
     val title: String,
     val label: String,
     val showIcon: Boolean,
@@ -59,21 +59,21 @@ private enum class ToastPopupSample(
 
 /** 아이콘 유무와 문구 길이에 따른 토스트 모양을 비교하고, 버튼으로 화면 하단 노출을 확인합니다. */
 @Composable
-internal fun ToastPopupScreen(
+internal fun ToastScreen(
     onClickBack: () -> Unit,
     onClickMenu: () -> Unit,
 ) {
-    var visibleSample by remember { mutableStateOf<ToastPopupSample?>(null) }
+    var visibleSample by remember { mutableStateOf<ToastSample?>(null) }
     var showRequestCount by remember { mutableIntStateOf(0) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         SDGSampleBaseScaffold(
-            name = TemplateScene.Popup.ToastPopup.displayLabel,
+            name = ComponentScene.Toast.displayLabel,
             description = "Show Icon · Label | 아이콘 노출 및 문구 줄바꿈",
             onClickBack = onClickBack,
             onClickMenu = onClickMenu,
             bodyContent = {
-                ToastPopupSampleContent(
+                ToastSampleContent(
                     onClickShow = { sample ->
                         visibleSample = sample
                         showRequestCount++
@@ -114,8 +114,8 @@ internal fun ToastPopupScreen(
 }
 
 @Composable
-private fun ToastPopupSampleContent(
-    onClickShow: (ToastPopupSample) -> Unit,
+private fun ToastSampleContent(
+    onClickShow: (ToastSample) -> Unit,
 ) {
     Column(
         modifier = Modifier
@@ -123,7 +123,7 @@ private fun ToastPopupSampleContent(
             .padding(vertical = SDGSpacing.Spacing24),
         verticalArrangement = Arrangement.spacedBy(SDGSpacing.Spacing12),
     ) {
-        ToastPopupSample.entries.forEach { sample ->
+        ToastSample.entries.forEach { sample ->
             SDGText(
                 modifier = Modifier.padding(horizontal = SDGSpacing.Spacing24),
                 text = sample.title,
@@ -136,7 +136,7 @@ private fun ToastPopupSampleContent(
                 marginValues = PaddingValues(horizontal = SDGSpacing.Spacing28),
             )
         }
-        ToastPopupSample.entries.forEach { sample ->
+        ToastSample.entries.forEach { sample ->
             SDGGhostButton(
                 size = SDGGhostButtonSize.Large,
                 label = "하단 노출 · ${sample.title}",
@@ -151,8 +151,8 @@ private fun ToastPopupSampleContent(
 
 @Preview(showBackground = true)
 @Composable
-private fun PreviewToastPopupScreen() {
+private fun PreviewToastScreen() {
     ShoplDesignGuideTheme {
-        ToastPopupScreen(onClickBack = {}, onClickMenu = {})
+        ToastScreen(onClickBack = {}, onClickMenu = {})
     }
 }
