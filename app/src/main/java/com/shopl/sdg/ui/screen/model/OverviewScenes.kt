@@ -58,6 +58,7 @@ internal val componentScenes = persistentListOf(
     ComponentScene.Thumbnails,
     ComponentScene.TimePicker,
     ComponentScene.TimeSelectInput,
+    ComponentScene.Toast,
     ComponentScene.Toggle,
     ComponentScene.Tooltip,
 )
@@ -92,7 +93,6 @@ internal val templateScenes = persistentListOf(
     TemplateScene.Popup.ListPopup,
     TemplateScene.Popup.MiniListPopup,
     TemplateScene.Popup.IconPopup,
-    TemplateScene.Popup.ToastPopup,
     TemplateScene.Profile.BasicProfile,
     TemplateScene.Profile.SecondProfile,
     TemplateScene.Profile.SimpleProfile,

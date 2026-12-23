@@ -229,6 +229,7 @@ private fun SpecialColorContent() {
         SDGColor.SpecialMG.toColorUiModel(displayLabel = "MG"),
         SDGColor.SpecialPG.toColorUiModel(displayLabel = "PG"),
         SDGColor.SpecialBK_a40.toColorUiModel(displayLabel = "BK-40"),
+        SDGColor.SpecialBK_a70.toColorUiModel(displayLabel = "BK-70"),
         SDGColor.SpecialWH_a40.toColorUiModel(displayLabel = "WH-40"),
         SDGColor.SpecialWH_a80.toColorUiModel(displayLabel = "WH-80"),
     )

@@ -15,6 +15,7 @@ import com.shopl.sdg.ui.screen.component.LinearProgressScreen
 import com.shopl.sdg.ui.screen.component.ScrollTabScreen
 import com.shopl.sdg.ui.screen.component.SelectInputScreen
 import com.shopl.sdg.ui.screen.component.TimeSelectInputScreen
+import com.shopl.sdg.ui.screen.component.ToastScreen
 import com.shopl.sdg.ui.screen.component.button.BottomButtonScreen
 import com.shopl.sdg.ui.screen.component.button.BoxButtonScreen
 import com.shopl.sdg.ui.screen.component.button.CapsuleButtonScreen
@@ -605,6 +606,21 @@ internal sealed class ComponentScene(
         @Composable
         override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
             TimeSelectInputScreen(
+                onClickBack = backToScene,
+                onClickMenu = {
+                    moveToScene(Menu)
+                },
+            )
+        }
+    }
+
+    data object Toast : ComponentScene(
+        displayLabel = "Toast",
+        implemented = true
+    ) {
+        @Composable
+        override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
+            ToastScreen(
                 onClickBack = backToScene,
                 onClickMenu = {
                     moveToScene(Menu)

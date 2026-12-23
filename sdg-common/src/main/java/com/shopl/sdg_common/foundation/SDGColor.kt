@@ -243,6 +243,9 @@ object SDGColor {
     val SpecialBK_a40 = Color(0x66000000)
 
     @Stable
+    val SpecialBK_a70 = Color(0xB3000000)
+
+    @Stable
     val SpecialWH_a40 = Color(0x66FFFFFF)
 
     @Stable

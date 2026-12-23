@@ -365,16 +365,6 @@ internal sealed class TemplateScene(
                 throw IllegalStateException("Not implemented")
             }
         }
-
-        data object ToastPopup : Popup(
-            displayLabel = "Toast Popup",
-            implemented = false
-        ) {
-            @Composable
-            override fun Screen(moveToScene: (SDGScene) -> Unit, backToScene: () -> Unit) {
-                throw IllegalStateException("Not implemented")
-            }
-        }
     }
 
     @Stable
